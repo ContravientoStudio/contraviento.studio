@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Upwind · A land-sailing adventure by Contraviento</title>
+<meta name="description" content="Upwind is a land-sailing adventure across a world ruled by the wind: trim, lean into the gusts and tack your way toward The Shear. By Contraviento, an independent studio in Buenos Aires. Wishlist on Steam.">
+<link rel="canonical" href="https://contraviento.studio/">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#110e0d">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://contraviento.studio/">
+<meta property="og:site_name" content="Contraviento">
+<meta property="og:title" content="Upwind · A land-sailing adventure">
+<meta property="og:description" content="Upwind is a land-sailing adventure across a world ruled by the wind: trim, lean into the gusts and tack your way toward The Shear. By Contraviento, an independent studio in Buenos Aires. Wishlist on Steam.">
+<meta property="og:image" content="https://contraviento.studio/assets/og-upwind.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://contraviento.studio/assets/og-upwind.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Saira:wght@200..600&display=swap">
+<style>
+/* Sail the page (Airflow + The Course): the wind blows down the page from the storm column at the top.
+   Scrolling up is sailing upwind: the yacht tacks up a course that runs through the open air beside the
+   text, its sail trimmed while you move and luffing head to wind when you stop. The air parts round
+   what is drawn (letters of the logo, lines of text, pictures), and lights up white along a trimmed sail,
+   blue along a luffing one, the game's own trim colours. */
+:root{
+  --ink:#110e0d; --bone:#f2ece2; --bone-2:#bdb2a4; --sand:#e9a25a; --luff:#96b6ec;
+  --wide:"Archivo",system-ui,sans-serif; --ui:"Saira",system-ui,sans-serif; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ink);color:var(--bone);font:300 17px/1.6 var(--ui);overflow-x:hidden;position:relative}
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden}
+.sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 38%;transform-origin:36% 40%;will-change:transform}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,14,13,.45),rgba(17,14,13,.62) 45%,rgba(17,14,13,.86))}
+/* between the start and the finish the background photo sinks into the night, so it never doubles up with the bands */
+.sky.top img{height:68%;inset:0 0 auto 0} /* phones: the whole yacht in the upper part of the screen, the night below for the logo */
+.sky.top::after{background:linear-gradient(180deg,rgba(17,14,13,.2),rgba(17,14,13,.3) 38%,rgba(17,14,13,.92) 64%,var(--ink) 70%)}
+.sky #dim{position:absolute;inset:0;z-index:1;background:var(--ink);opacity:0;will-change:opacity}
+@media (max-aspect-ratio:4/5){.sky img{object-position:37% 50%;transform-origin:37% 55%}}
+#track{position:absolute;left:0;top:0;z-index:2;pointer-events:none;overflow:visible}
+#air{position:fixed;inset:0;width:100vw;height:100vh;z-index:3;pointer-events:none}
+main{position:relative;overflow-x:clip} /* no stacking context: photo bands sit UNDER the air and the course, text above */
+a{color:inherit}
+/* content: no panels, the air reaches the words themselves */
+.blk{position:relative;z-index:4;text-shadow:0 1px 16px rgba(10,8,8,.85),0 0 2px rgba(10,8,8,.6)}
+.blk::before{content:"";position:absolute;inset:-10% -14%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(14,11,10,.55),rgba(14,11,10,0))}
+.leg{display:grid;grid-template:1fr/1fr;align-items:end;margin:0 0 16vh;min-height:100vh}
+.leg>*{grid-area:1/1}
+/* the game's pictures, full width: the yacht and the air cross them; top and bottom melt into the night */
+.band{position:relative;z-index:1;margin:0;align-self:stretch;height:min(108vh,70vw);min-height:100%}
+.band picture{display:block;height:100%}
+.band img{width:100%;height:100%;object-fit:cover;display:block;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 62%,transparent 98%)}
+.leg .blk{width:min(470px,40vw);margin:0 0 6vh 7vw;align-self:end}
+.leg .blk::before{background:radial-gradient(closest-side,rgba(14,11,10,.72),rgba(14,11,10,0))}
+.leg.r .blk{justify-self:end;margin:0 7vw 6vh 0}
+.meta{font:500 12px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--sand);margin:0 0 16px;display:flex;gap:14px;flex-wrap:wrap}
+.meta span{color:var(--bone-2)}
+h2{font:800 clamp(32px,4.6vw,60px)/.98 var(--wide);font-stretch:125%;margin:0 0 18px;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0 0 14px}
+.sub{font:300 clamp(19px,2vw,25px)/1.25 var(--ui);color:var(--bone);margin:-6px 0 14px;letter-spacing:.01em}
+.lab{font:500 11.5px/1 var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--bone-2);margin:22px 0 0}
+.lead{font:300 clamp(19px,2.2vw,26px)/1.3 var(--ui)}
+.contact{font:400 14px/1.6 var(--ui);color:var(--bone-2);margin-top:26px}.contact a{color:var(--bone)}
+.start{min-height:100svh;display:grid;align-content:end;padding:0 0 calc(150px + 6vh)}
+.start .blk{margin-left:7vw;width:min(560px,58vw)}
+.start .logo{width:100%;height:auto;display:block}
+.start .tag{font:300 clamp(19px,2.2vw,26px)/1.3 var(--ui);max-width:24ch;margin:18px 0 22px}
+.hint{font:500 12px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--sand);margin:0 0 24px}
+.ctas{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--bone);color:var(--ink);padding:14px 22px;font:700 14px/1 var(--wide);font-stretch:118%;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;text-shadow:none;border-radius:999px;white-space:nowrap}
+.tl{font:600 13px/1 var(--wide);letter-spacing:.12em;text-transform:uppercase;color:var(--bone-2)}.tl a{color:var(--bone)}
+.laur{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center;margin-top:10px}
+.leg.marks .blk{width:min(640px,46vw)}
+.laur img{height:84px;width:auto}
+.sup{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;margin-top:12px;opacity:.92}.sup img{height:40px;width:auto}
+.mail{font:700 clamp(18px,2.2vw,28px)/1.2 var(--wide);font-stretch:110%;word-break:break-word}
+.arrive{min-height:100svh;display:grid;justify-items:center;align-content:start;text-align:center;padding:44vh 0 10vh}
+.arrive .blk{width:min(560px,70vw)}
+.arrive h2{font-size:clamp(40px,7vw,100px)}
+.foot{color:var(--bone-2);font-size:13px;margin-top:26px}
+/* trailer: a still from the game with a play button; YouTube (no-cookie) loads only when pressed */
+.trailer{display:grid;margin:0 0 16vh;padding-top:2vh}
+.trailer .tv{justify-self:end;width:min(900px,62vw);margin:0 7vw 0 0;z-index:5}
+.trailer .tv::before{display:none}
+.yt{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 24px 70px rgba(0,0,0,.6);cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;display:block}
+.yt::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(10,8,8,0),rgba(10,8,8,.35));pointer-events:none}
+.yt .play{position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;width:88px;height:88px;border-radius:50%;border:2px solid var(--bone);
+  background:rgba(17,14,13,.42);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:var(--bone);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,scale .2s}
+.yt .play svg{width:30px;height:30px;margin-left:5px}
+.yt:hover .play,.yt .play:focus-visible{background:var(--bone);color:var(--ink);scale:1.06}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt .ytout{position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;background:var(--bone);color:var(--ink);padding:14px 22px;border-radius:999px;font:700 14px/1 var(--wide);font-stretch:118%;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.ytl{margin:12px 0 0;font:500 12px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase}.ytl a{color:var(--bone-2)}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+/* language switch: two quiet letters top right */
+.lang{position:fixed;z-index:8;top:max(14px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:2px;font:600 12px/1 var(--wide);letter-spacing:.14em}
+.lang button{background:none;border:0;color:var(--bone-2);font:inherit;letter-spacing:inherit;padding:8px 7px;cursor:pointer;text-shadow:0 1px 8px #000}
+.lang button[aria-pressed="true"]{color:var(--bone);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--sand)}
+/* scroll cue: unmissable at the start, gone once you sail */
+.cue{position:fixed;z-index:7;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;justify-items:center;gap:10px;
+  pointer-events:none;color:var(--bone);transition:opacity .7s,transform .7s;text-align:center}
+.cue .ch{position:relative;width:46px;height:58px}
+.cue .ch i{position:absolute;left:9px;top:22px;width:28px;height:28px;border-left:4px solid var(--sand);border-top:4px solid var(--sand);transform:rotate(45deg);
+  animation:cueUp 1.5s cubic-bezier(.3,.6,.4,1) infinite;opacity:0}
+.cue .ch i:nth-child(2){animation-delay:.5s}.cue .ch i:nth-child(3){animation-delay:1s}
+@keyframes cueUp{0%{opacity:0;translate:0 18px}35%{opacity:1}100%{opacity:0;translate:0 -22px}}
+.cue b{font:800 clamp(22px,2.6vw,34px)/1 var(--wide);font-stretch:125%;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 2px 20px #000,0 0 3px #000}
+.cue small{font:500 12px/1.3 var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--sand);text-shadow:0 1px 10px #000}
+.cue::before{content:"";position:absolute;inset:-40px -90px -30px;z-index:-1;background:radial-gradient(closest-side,rgba(14,11,10,.75),rgba(14,11,10,0))}
+.cue.gone{opacity:0;transform:translate(-50%,24px)}
+@media (max-width:700px){
+  body{font-size:16px}
+  .leg{display:block;margin-bottom:12vh;min-height:0}
+  .band{height:auto;min-height:0;aspect-ratio:4/5}
+  .band img{-webkit-mask-image:linear-gradient(180deg,transparent,#000 9%,#000 74%,transparent 99%);mask-image:linear-gradient(180deg,transparent,#000 9%,#000 74%,transparent 99%)}
+  .leg .blk,.leg.r .blk{width:auto;margin:-16vw 6vw 0 6vw}
+  .arrive{justify-items:start;text-align:left}.arrive .meta{justify-content:flex-start!important}
+  .trailer .tv{width:auto;margin:0}.trailer .meta,.trailer .ytl{margin-left:6vw}.yt{border-radius:0}.yt .play{width:72px;height:72px}
+  .leg h2{font-size:26px;hyphens:auto;-webkit-hyphens:auto}
+  .btn{white-space:normal;text-align:center;line-height:1.25;max-width:100%}
+  .start .blk{width:62vw;margin-left:4vw}
+  .arrive .blk{width:62vw;margin-left:4vw}
+  .start{padding-bottom:calc(140px + 4vh)}
+  .btn{font-size:12.5px;padding:13px 18px}.cue small{max-width:none;white-space:nowrap;font-size:11px}
+  .laur img{height:58px}.laur{gap:12px 14px}
+  .sup img{height:30px}.sup{gap:16px 20px}
+}
+</style>
+</head>
+<body>
+<div class="sky"><img id="sky" alt=""><i id="dim"></i></div>
+<svg id="track" aria-hidden="true"><path id="ghost" fill="none" stroke="rgba(242,236,226,.2)" stroke-width="1.3" stroke-dasharray="2 8"/><path id="line" fill="none" stroke="#e9a25a" stroke-width="2" stroke-linejoin="round" opacity=".9"/><circle id="eye" r="9" fill="none" stroke="rgba(233,162,90,.7)" stroke-width="1.5"/></svg>
+<canvas id="air" aria-hidden="true"></canvas>
+<main>
+  <section class="arrive" data-wp="finish">
+    <div class="blk" data-lane="c">
+      <p class="meta" style="justify-content:center" data-ob="text" data-t="fm">The eye of the storm</p>
+      <h2 data-ob="text" data-t="fh">Sail with us</h2>
+      <p class="lead" data-ob="text" data-t="fl">Start your journey early!</p>
+      <p><a class="btn" href="https://store.steampowered.com/app/4103810/Upwind" target="_blank" rel="noopener" data-ob="pill" data-t="fb">Wishlist Upwind on Steam</a></p>
+      <p class="contact" data-ob="text" data-t="fc">Press, business and events · <a href="mailto:press@contraviento.studio">press@contraviento.studio</a> · <a href="https://impress.games/press-kit/contraviento/upwind" target="_blank" rel="noopener">Press kit</a> · <a href="https://www.instagram.com/upwind.game/" target="_blank" rel="noopener">Instagram</a></p>
+      <p class="foot" data-ob="text">© 2026 Contraviento · Buenos Aires</p>
+    </div>
+  </section>
+  <section class="leg r marks"><figure class="band"><picture><source media="(max-width: 700px)" srcset="assets/shot-arch-45-640.webp 640w, assets/shot-arch-45-860.webp 860w" sizes="100vw"><img src="assets/shot-arch-1200.webp" srcset="assets/shot-arch-720.webp 720w, assets/shot-arch-1200.webp 1200w, assets/shot-arch-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="The yacht sails under a crystal arch." data-ta="a_arch" loading="lazy" style="object-position:62% 50%"></picture></figure><div class="blk" data-lane="r">
+    <p class="meta" data-ob="text" data-t="m4">Aether <span>The Shear</span></p>
+    <h2 data-ob="text" data-t="h4">Recognition and support</h2>
+    <p class="lab" data-ob="text" data-t="aw">Awards and selections</p>
+    <div class="laur"><img src="assets/mark-eva-winner.webp" width="359" height="320" alt="EVA Awards 2025 winner, Best MPVP" data-ob="alpha"><img src="assets/mark-ida-audio.webp" width="366" height="320" alt="IDA 2025 nominee, Excellence in Audio" data-ob="alpha"><img src="assets/mark-ida-steam.webp" width="366" height="320" alt="IDA Steam Sale selection" data-ob="alpha"><img src="assets/mark-eva-play.webp" width="320" height="320" alt="EVA Play 2026 selection" data-ob="alpha"><img src="assets/mark-sbd.webp" width="312" height="174" alt="Sello Buen Diseño" data-ob="alpha"></div>
+    <p class="lab" data-ob="text" data-t="sp">Supported by</p>
+    <div class="sup"><img src="assets/mark-incubate.webp" width="1129" height="282" alt="IncuBAte" data-ob="alpha"><img src="assets/mark-enlace.webp" width="555" height="320" alt="Fondo Enlace" data-ob="alpha"><img src="assets/mark-ambassade.webp" width="381" height="320" alt="Ambassade de France" data-ob="alpha"><img src="assets/mark-institut.webp" width="477" height="320" alt="Institut Français" data-ob="alpha"><img src="assets/mark-williams.webp" width="773" height="285" alt="Fundación Williams" data-ob="alpha"><img src="assets/mark-medife.webp" width="626" height="266" alt="Fundación Medifé" data-ob="alpha"></div>
+  </div></section>
+  <section class="leg"><figure class="band"><picture><source media="(max-width: 700px)" srcset="assets/shot-vigil-45-640.webp 640w, assets/shot-vigil-45-860.webp 860w" sizes="100vw"><img src="assets/shot-vigil-1200.webp" srcset="assets/shot-vigil-720.webp 720w, assets/shot-vigil-1200.webp 1200w, assets/shot-vigil-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Vayu stands beside the yacht and looks at the storm column." data-ta="a_vigil" loading="lazy" style="object-position:42% 50%"></picture></figure><div class="blk" data-lane="l">
+    <p class="meta" data-ob="text" data-t="m3">Past <span>The Deep</span></p>
+    <h2 data-ob="text" data-t="h3">Cross a world ruled by the wind</h2>
+  </div></section>
+  <section class="leg r"><figure class="band"><picture><source media="(max-width: 700px)" srcset="assets/shot-canyon-45-640.webp 640w, assets/shot-canyon-45-860.webp 860w" sizes="100vw"><img src="assets/shot-canyon-1200.webp" srcset="assets/shot-canyon-720.webp 720w, assets/shot-canyon-1200.webp 1200w, assets/shot-canyon-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="The yacht sails up a canyon, wind lines streaming past." data-ta="a_canyon" loading="lazy" style="object-position:50% 50%"></picture></figure><div class="blk" data-lane="r">
+    <p class="meta" data-ob="text" data-t="m2">Harmonist <span>Cathedral</span></p>
+    <h2 data-ob="text" data-t="h2">Experience land sailing</h2>
+    <p class="sub" data-ob="text" data-t="l2s">with unique game mechanics</p>
+  </div></section>
+  <section class="leg"><figure class="band"><picture><source media="(max-width: 700px)" srcset="assets/shot-run-45-640.webp 640w, assets/shot-run-45-860.webp 860w" sizes="100vw"><img src="assets/shot-run-1200.webp" srcset="assets/shot-run-720.webp 720w, assets/shot-run-1200.webp 1200w, assets/shot-run-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Vayu runs across glowing sand." data-ta="a_run" loading="lazy" style="object-position:62% 50%"></picture></figure><div class="blk" data-lane="l">
+    <p class="meta" data-ob="text" data-t="m1">Present <span>Vayu’s shelter</span></p>
+    <h2 data-ob="text" data-t="h1">Feel the wind</h2>
+    <p class="sub" data-ob="text" data-t="l1s">in an immersive simulation</p>
+  </div></section>
+  <section class="trailer">
+    <div class="blk tv" data-lane="r">
+      <p class="meta" data-ob="text" data-t="tm">Trailer</p>
+      <!-- TRAILER: change data-yt to the new YouTube video id when the new trailer is out (everything else follows) -->
+      <div class="yt" data-yt="LHZCQs_Ar84" data-ob="box">
+        <img src="assets/shot-crystal-1200.webp" srcset="assets/shot-crystal-720.webp 720w, assets/shot-crystal-1200.webp 1200w, assets/shot-crystal-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 62vw" width="1920" height="1080" alt="" loading="lazy">
+        <button class="play" type="button" aria-label="Play the trailer" data-tl="tp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
+      </div>
+      <p class="ytl"><a class="ytlink" target="_blank" rel="noopener" data-t="tw">Watch on YouTube</a></p>
+    </div>
+  </section>
+  <section class="start" data-wp="start">
+    <div class="blk" data-lane="l">
+      <h1 style="margin:0"><img class="logo" src="assets/upwind-logo-1200.webp" width="1200" height="523" alt="Upwind" data-ob="alpha"></h1>
+      <p class="tag" data-ob="text" data-t="tag">A land-sailing adventure.</p>
+      <div class="ctas"><a class="btn" href="https://store.steampowered.com/app/4103810/Upwind" target="_blank" rel="noopener" data-ob="pill" data-t="sb">Wishlist on Steam</a><span class="tl" data-ob="text" data-t="sl"><a href="https://impress.games/press-kit/contraviento/upwind" target="_blank" rel="noopener">Press kit</a> · <a href="mailto:press@contraviento.studio">Contact</a></span></div>
+    </div>
+  </section>
+</main>
+<div class="cue" id="cue" aria-hidden="true"><div class="ch"><i></i><i></i><i></i></div><b data-t="cb">Scroll up</b><small data-t="cs">to sail toward the storm</small></div>
+<nav class="lang" aria-label="Language"><button data-lang="en" lang="en">EN</button><button data-lang="es" lang="es">ES</button></nav>
+<script src="js/airmask.1f5b632b.js"></script>
+<script src="js/maneuver.faf1e6ca.js"></script>
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU=Math.PI*2,D2R=Math.PI/180;
+const cv=document.getElementById('air'),cx=cv.getContext('2d');
+const svg=document.getElementById('track'),line=document.getElementById('line'),ghost=document.getElementById('ghost'),eye=document.getElementById('eye');
+const sky=document.getElementById('sky');
+const obEls=[...document.querySelectorAll('[data-ob]')];
+const cue=document.getElementById('cue');
+const mask=AirMask({cell:5,wake:170,dir:'down',textPad:4});
+
+/* ---------- options (concept only) ---------- */
+const O={yacht:'wheels',sail:'line',man:'plan',mask:'0',back:'flight'};
+/* TURBULENCE: eddies where the air is blocked or diverted (behind and beside the letters, pictures, the yacht's sail).
+   0 = smooth laminar flow (round 3), 1 = default, 2 = gusty. Also ?turb=1.5 in the URL. */
+let TURB=1;
+const qs=new URLSearchParams(location.search);
+for(const k of ['yacht','sail','man','back','mask'])if(qs.get(k))O[k]=qs.get(k);
+if(qs.get('turb')!=null&&isFinite(+qs.get('turb')))TURB=Math.max(0,Math.min(3,+qs.get('turb')));
+/* the page background: one of the game's pictures, a tall crop on phones */
+const SKY={flight:['shot-flight-1920','shot-flight-tall-720','56% 42%'],crystal:['shot-crystal-1920','shot-crystal-tall-720','46% 52%'],strike:['hero-strike-2400','hero-strike-tall-960','36% 38%']};
+let skyTop=false;
+function setSky(){const d=SKY[O.back]||SKY.flight,tall=innerWidth/innerHeight<.8;skyTop=tall&&O.back!=='strike'; // phones: the wide shot in the top two thirds (a full-height crop cut the yacht)
+  const src='assets/'+(tall&&!skyTop?d[1]:skyTop?d[0].replace('1920','1200'):d[0])+'.webp';sky.parentNode.classList.toggle('top',skyTop);
+  if(!sky.src.endsWith(src.slice(2)))sky.src=src;const pos=skyTop?(SKY_TOP[O.back]||'50% 50%'):tall?'50% 50%':d[2];sky.style.objectPosition=pos;sky.style.transformOrigin=pos;}
+const SKY_TOP={flight:'55% 30%',crystal:'47% 50%'};
+setSky();
+
+/* ---------- the course: tacks through the open air beside the text ---------- */
+let W=0,H=0,DPR=1,docH=0,path=[],cum=[],L=0,yStart=0,yFinish=0,narrow=false;
+const TAN=Math.tan(52*D2R); // legs 52° off the wind
+function lanes(){ // page-space blocks the course must stay out of (phones: none, the yacht passes under the text: full-width legs)
+  const out=[];if(narrow)return out;const m=narrow?8:34,my=narrow?18:34;
+  document.querySelectorAll('[data-lane]').forEach(el=>{const r=el.getBoundingClientRect();
+    out.push({x0:r.left-m,x1:r.right+m,y0:r.top+scrollY-my,y1:r.bottom+scrollY+my,side:narrow&&el.dataset.lane==='c'?'l':el.dataset.lane});});
+  return out;}
+function buildPath(){
+  W=document.documentElement.clientWidth;docH=document.documentElement.scrollHeight;narrow=W<700;
+  svg.setAttribute('width',W);svg.setAttribute('height',docH);svg.setAttribute('viewBox',`0 0 ${W} ${docH}`);
+  const B=lanes(),E=narrow?20:Math.max(40,W*.04);
+  const st=document.querySelector('[data-wp=start]').getBoundingClientRect(),fi=document.querySelector('[data-wp=finish]').getBoundingClientRect();
+  yStart=st.bottom+scrollY-Math.max(narrow?150:120,innerHeight*.5);yFinish=fi.top+scrollY+Math.min(innerHeight*.14,140);
+  // free interval at page y for a boat now at x
+  function free(y,x){let a=E,b=W-E;for(const k of B){if(y<k.y0||y>k.y1)continue;
+      if(k.side==='l')a=Math.max(a,k.x1);else if(k.side==='r')b=Math.min(b,k.x0);
+      else{if(x<(k.x0+k.x1)/2)b=Math.min(b,k.x0);else a=Math.max(a,k.x1);}}
+    return[a,b];}
+  // the next block above y (its bottom edge is the first one we reach)
+  function nextBlock(y){let best=null;for(const k of B)if(k.y1<y-1&&(!best||k.y1>best.y1))best=k;return best;}
+  function laneOf(k,x){if(k.side==='l')return[k.x1,W-E];if(k.side==='r')return[E,k.x0];return x<(k.x0+k.x1)/2?[E,k.x0]:[k.x1,W-E];}
+  let [a0,b0]=free(yStart,W*.7);let x=a0+(b0-a0)*.62,y=yStart,s=-1;const pts=[[x,y]];let lastTack=y,forced=false;
+  const dy=2;let guard=0;
+  while(y>yFinish+4&&guard++<200000){
+    const nb=nextBlock(y);let want=0;
+    if(nb){const[la,lb]=laneOf(nb,x);const need=x<la?la+6-x:x>lb?x-(lb-6):0;
+      if(need>0){const vert=need/TAN;if(vert>=y-nb.y1-30)want=x<la?1:-1;}}
+    if(want&&want!==s){s=want;pts.push([x,y]);lastTack=y;}
+    forced=!!want;
+    const nx=x+s*TAN*dy,ny=y-dy,[fa,fb]=free(ny,nx),[ga,gb]=free(ny-12,nx);
+    const lo=Math.max(fa,ga),hi=Math.min(fb,gb);
+    if((nx<lo||nx>hi)&&!forced&&lastTack-y>14){s=-s;pts.push([x,y]);lastTack=y;continue;}
+    x=Math.max(Math.min(nx,W-E),E);y=ny;
+  }
+  pts.push([x,yFinish+4]);pts.push([W/2,yFinish]);
+  // tidy: drop points closer than 2 px
+  path=pts.filter((p,i)=>i===0||Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1])>2);
+  cum=[0];for(let i=1;i<path.length;i++)cum.push(cum[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));L=cum[cum.length-1];
+  const d='M'+path.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+  eye.setAttribute('cx',W/2);eye.setAttribute('cy',yFinish);
+}
+function atY(py){ // point of the course at page y (the course only ever climbs)
+  py=Math.max(yFinish,Math.min(yStart,py));
+  for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i];if(py<=a[1]&&py>=b[1]){const k=a[1]===b[1]?0:(a[1]-py)/(a[1]-b[1]);
+      const sl=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return{x:a[0]+(b[0]-a[0])*k,y:py,fx:(b[0]-a[0])/sl,fy:(b[1]-a[1])/sl,len:cum[i-1]+sl*k};}}
+  const p=path[path.length-1];return{x:p[0],y:p[1],fx:0,fy:-1,len:L};}
+
+/* ---------- air ---------- */
+let locA=0,P=[],t=0,ptr=null,lastSY=scrollY,lastScrollT=-9,scrollDir=-1,vScroll=0,maskDirty=true,frame=0,prog=0,ws=2;
+const STRIDE=4,TRAIL=170; // points per trail
+function npart(){return Math.round(Math.max(110,Math.min(380,(W*H)/4300)))}
+function spawn(any,loc){const p={x:0,y:0,tr:[],life:0,max:320+Math.random()*360,cw:0,cb:0,loc:!!loc};place(p,any);return p}
+function place(p,any){p.tr.length=0;p.life=0;p.cw=0;p.cb=0;
+  if(p.loc){const k=Y.k;p.x=(Y.cx||Y.sx)+(Math.random()-.5)*80*k;p.y=(Y.cy||Y.sy)-(25+Math.random()*110)*k;p.max=110+Math.random()*90;}
+  else if(any){p.x=Math.random()*W;p.y=Math.random()*H;}
+  else{p.x=Math.random()*W;p.y=-10-Math.random()*30;}}
+function size(){DPR=Math.min(2,devicePixelRatio||1);W=document.documentElement.clientWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+  const n=npart();let g=P.filter(p=>!p.loc);while(g.length<n)g.push(spawn(true));g.length=n;
+  const loc=P.filter(p=>p.loc);const nl=narrow?12:20;while(loc.length<nl)loc.push(spawn(true,true));loc.length=nl;P=g.concat(loc);maskDirty=true;}
+function gust(){return 1+.4*Math.max(0,Math.sin(t*.37))**3+.1*Math.sin(t*1.3)}
+
+/* ---------- yacht ---------- */
+const Y={sx:0,sy:0,h:0,beta:0,tau:0,trim:0,k:1,pts:[],G:0,cx:0,cy:0,nX:0,nY:1,mx:0,my:0,hull:9,alpha:0};
+function wrap(a){a=(a+Math.PI)%TAU;if(a<0)a+=TAU;return a-Math.PI}
+function smooth(e0,e1,x){const k=Math.max(0,Math.min(1,(x-e0)/(e1-e0)));return k*k*(3-2*k)}
+const MAST={wheels:[0,-4],arrow:[0,-7],plan:[0,-7],brush:[0,-6],kite:[0,-2],none:[0,0]};
+/* the yacht sails for real: it chases the point the scroll asks for along the course, but it has a heading,
+   a speed and a polar. Starting from rest it bears away to a beam reach to build speed, then heads up onto
+   the course; tacks turn through the wind; when the scroll stops it rounds up head to wind and coasts to a
+   stop (leaving the line a little); scrolling back, it stays head to wind and the wind pushes it straight back. */
+const S={x:0,y:0,h:0,v:0,vb:0,mode:'stop',acc:0,accT:0,side:1,steer:0};
+let MV=null,yPage=0,LR=1; // the planned maneuvers (maneuver.js), the yacht's page y, rail length
+function polar(a){const d=Math.abs(a)/D2R;if(d<25)return 0;if(d<45)return .72*smooth(25,45,d);if(d<90)return .72+.28*smooth(45,90,d);if(d<120)return 1;return 1-.28*smooth(120,180,d);}
+function targetY(){const max=docH-H;prog=max>0?1-scrollY/max:0;return yStart+(yFinish-yStart)*prog;}
+function resetSail(){const c=atY(targetY());S.x=c.x;S.y=c.y;S.h=0;S.v=0;S.mode='stop';S.acc=0;}
+function sailSim(dt){
+  const k=Y.k,ty=targetY(),ct=atY(ty);
+  // a jump no yacht could sail (scrollbar drag, keyboard End): carry it along the course, under way
+  if(Math.abs(ty-S.y)>H*.75){const up=ty<S.y,c=atY(ty+(up?1:-1)*H*.25);S.x=c.x;S.y=c.y;S.h=up?Math.atan2(c.fx,-c.fy):Math.atan2(-c.fx,c.fy);S.v=320*k;S.mode=up?'go':'back';S.acc=0;}
+  const cy=atY(S.y),lead=ct.len-cy.len,idle=t-lastScrollT>.3;
+  if(S.mode!=='go'&&lead>16*k){S.mode='go';if(S.v<45*k&&Math.abs(wrap(S.h))<70*D2R){S.acc=1;S.accT=0;S.side=Math.abs(S.h)>12*D2R?Math.sign(S.h):ct.fx>=0?1:-1;}}
+  else if(S.mode!=='back'&&lead<-26*k&&!idle&&scrollDir>0){S.mode='back';S.acc=0;}
+  else if(S.mode==='go'&&(lead<-4||idle&&lead<S.v*.3+8*k))S.mode='stop';
+  else if(S.mode==='back'&&(lead>-6*k||idle&&-lead<S.v*.3+8*k))S.mode='stop';
+  let hd=0;const sy=S.y-scrollY,vCatch=50*k+(narrow?6:4.2)*Math.abs(lead)+Math.max(0,sy-H*.88,H*.1-sy)*10; // keeps up with the scroll, harder near the screen edge
+  if(S.mode==='go'){
+    if(S.acc){S.accT+=dt;hd=S.side*100*D2R; // bear away and build speed on a beam reach
+      if(S.accT>1.2||S.v>Math.min(vCatch,240*k)*.6||Math.abs(S.x-cy.x)>34*k)S.acc=0;}
+    if(!S.acc){const la=atY(S.y-(50*k+S.v*.22));hd=Math.atan2(la.x-S.x,-(la.y-S.y));
+      if(Math.abs(hd)<44*D2R){ // never inside the no-go zone: hold this tack until the line is behind the beam
+        let side=Math.abs(S.h)>8*D2R?Math.sign(S.h):la.fx>=0?1:-1;
+        if((la.x-S.x)*side<-10*k||S.x<14*k&&side<0||S.x>W-14*k&&side>0)side=-side;
+        hd=side*44*D2R;}}
+  }else hd=3*D2R*Math.sin(t*.6); // head to wind, weathervaning a little
+  const turnMax=(70+90*Math.min(1,S.v/(150*k)))*(narrow?1.7:1)*D2R,dh=wrap(hd-S.h),turn=Math.max(-turnMax*dt,Math.min(turnMax*dt,dh*Math.min(1,dt*5)));
+  S.h=wrap(S.h+turn);S.steer+=(Math.max(-.45,Math.min(.45,turn/Math.max(dt,1e-3)*.25))-S.steer)*Math.min(1,dt*8);
+  const drive=S.mode!=='go'?0:vCatch*polar(S.h)*Math.max(0,Math.cos(dh*.8)); // no drive while pointing away from where it is going
+  S.v+=(drive-S.v)*Math.min(1,dt*(drive>S.v?3:S.mode!=='go'?3:1)); // luffing head to wind brakes hard; under way it carries its way through a tack
+  S.x+=Math.sin(S.h)*S.v*dt;S.y-=Math.cos(S.h)*S.v*dt;
+  // blown back down the line while scrolling back
+  S.vb+=((S.mode==='back'?Math.min(vCatch,1400*k)*.8:0)-S.vb)*Math.min(1,dt*4);
+  if(S.vb>1)S.y=Math.max(S.y,Math.min(S.y+S.vb*dt,ty+4)); // straight downwind, nose to the wind
+  S.x=Math.max(16*k,Math.min(W-16*k,S.x));S.y=Math.max(yFinish-30,Math.min(yStart+60,S.y));
+}
+/* the page anchor the scroll asks the yacht to sail to: 50 % of the view height at the bottom of the page, 15 % at the top */
+function anchorY(){const max=docH-H;prog=max>0?1-scrollY/max:0;return Math.max(yFinish,Math.min(yStart,scrollY+H*(.5-.35*prog)));}
+function buildMoves(){MV=Maneuver({k:narrow?1.25:1.75,narrow,W});MV.build(path,H);MV.reset(anchorY());
+  const R=MV.rail();let d='M'+R.x[0].toFixed(1)+' '+R.y[0].toFixed(1);for(let i=3;i<R.n;i+=3)d+=' L'+R.x[i].toFixed(1)+' '+R.y[i].toFixed(1);
+  d+=' L'+R.x[R.n-1].toFixed(1)+' '+R.y[R.n-1].toFixed(1);line.setAttribute('d',d);ghost.setAttribute('d',d);LR=MV.length();line.style.strokeDasharray=LR;}
+function oldTrim(dt){ // rounds 3 / 3b: sail from the true wind angle
+  const a=Y.alpha=wrap(Y.h),aa=Math.abs(a),sg=a>=0?1:-1,eff=Y.tau*smooth(16*D2R,38*D2R,aa);
+  Y.trim+=(eff-Y.trim)*Math.min(1,dt*5);const bLoose=wrap(-a),bTrim=-sg*Math.max(5*D2R,.55*aa-15*D2R),bT=bLoose+(bTrim-bLoose)*eff;
+  Y.beta=wrap(Y.beta+wrap(bT-Y.beta)*Math.min(1,dt*7));}
+function updateYacht(dt){
+  Y.k=narrow?1.25:1.75;const ph=Y.h;
+  if(O.man==='sim'){sailSim(dt);Y.sx=S.x;Y.sy=S.y-scrollY;Y.h=S.h;yPage=S.y;Y.tau+=((S.mode==='go'?1:0)-Y.tau)*Math.min(1,dt*(S.mode==='go'?3.2:1.8));oldTrim(dt);}
+  else if(O.man==='rail'){ // round 3: locked to the course, nose to the wind when you stop
+    const c=atY(targetY());Y.sx=c.x;Y.sy=c.y-scrollY;yPage=c.y;const idle=t-lastScrollT>.45,dir=scrollDir;
+    const hT=idle?0:Math.atan2(c.fx*(dir<0?1:-1),-(c.fy*(dir<0?1:-1)));
+    Y.h=wrap(Y.h+wrap(hT-Y.h)*Math.min(1,dt*(idle?2.0:narrow?12:7)));Y.tau+=((idle?0:1)-Y.tau)*Math.min(1,dt*(idle?1.6:3.2));oldTrim(dt);}
+  else{const m=MV.step(dt,{ty:anchorY(),idleT:t-lastScrollT,sd:-scrollDir,scrollY});
+    Y.sx=m.x;Y.sy=m.y-scrollY;Y.h=m.hv;yPage=m.y;Y.trim=m.trim;Y.beta=m.boom;Y.alpha=m.A;}
+  if(O.man!=='sim')S.steer+=(Math.max(-.5,Math.min(.5,wrap(Y.h-ph)/Math.max(dt,1e-3)*.2))-S.steer)*Math.min(1,dt*8);
+  const sg=Y.alpha>=0?1:-1;
+  // sail geometry (screen space)
+  const k=Y.k,ch=Math.cos(Y.h),sh=Math.sin(Y.h);
+  const m=MAST[O.yacht]||MAST.arrow;Y.mx=Y.sx+(m[0]*ch-m[1]*sh)*k;Y.my=Y.sy+(m[0]*sh+m[1]*ch)*k;
+  const cb=Y.h+Math.PI+Y.beta,cX=Math.sin(cb),cY=-Math.cos(cb);
+  let nX=-cY,nY=cX;if(nY<0||(Math.abs(nY)<.05&&nX*(sg)<0)){nX=-nX;nY=-nY;}
+  Y.nX=nX;Y.nY=nY;
+  const Lb=(O.yacht==='kite'?32:30)*k,tr=Y.trim,luff=1-tr;Y.pts.length=0;
+  for(let i=0;i<=8;i++){const s=i/8;
+    const off=4*s*(1-s)*.15*Lb*tr+luff*Math.sin(TAU*(1.4*s-3.1*t))*.2*Lb*s*(.6+.4*Math.sin(t*1.7));
+    Y.pts.push(Y.mx+cX*Lb*s+nX*off,Y.my+cY*Lb*s+nY*off);}
+  // circulation: the flow speeds up along the lee side of a trimmed sail
+  const pnx=-nY,pny=nX;const sgn=(pnx*cX+pny*cY)>=0?1:-1;
+  Y.G=sgn*tr*ws*30*k;Y.cx=Y.mx+cX*Lb*.45+nX*Lb*.12;Y.cy=Y.my+cY*Lb*.45+nY*Lb*.12;
+}
+function sailDist(x,y){ // distance to the sail curve + unit normal from it
+  let best=1e9,bx=0,by=0;const p=Y.pts;
+  for(let i=0;i<p.length-2;i+=2){const ax=p[i],ay=p[i+1],ex=p[i+2]-ax,ey=p[i+3]-ay,l2=ex*ex+ey*ey||1;
+    let u=((x-ax)*ex+(y-ay)*ey)/l2;u=u<0?0:u>1?1:u;const qx=ax+ex*u,qy=ay+ey*u,d=Math.hypot(x-qx,y-qy);if(d<best){best=d;bx=qx;by=qy;}}
+  const l=best||1;return[best,(x-bx)/l,(y-by)/l];}
+
+/* ---------- field ---------- */
+function curl(x,y){ // divergence-free eddies that drift down the page with the wind: v = (dpsi/dy, -dpsi/dx)
+  const a=x*.019+t*.35,b=(y-t*ws*30)*.019,a2=1.7*a+1.3,b2=1.9*b-.8;
+  const px=Math.cos(a)*Math.sin(b)+.94*Math.cos(a2)*Math.sin(b2),py=Math.sin(a)*Math.cos(b)+1.05*Math.sin(a2)*Math.cos(b2);
+  return[py,-px];}
+function field(p){
+  // slow sinuous meander: long streams, never straight rain
+  const mA=Math.sin(p.y*.0038-t*.5+Math.sin(p.x*.0052+t*.17)*2.2),mB=Math.sin(p.y*.012+p.x*.006-t*1.1);
+  let vx=(.6*mA+.16*mB)*ws,vy=ws*gust()*(.92+.08*Math.cos(p.x*.003+t*.3));
+  const m0=mask.sample(p.x,p.y),m={d:m0.d,nx:m0.nx,ny:m0.ny,wk:m0.wk},R=30; // copy: sample() reuses one object
+  if(m.d<R){const w=1-Math.max(0,m.d)/R,dn=vx*m.nx+vy*m.ny;
+    if(dn<0){vx-=m.nx*dn*w*1.06;vy-=m.ny*dn*w*1.06;}
+    const sp=1+.45*w;vx*=sp;vy*=sp;if(m.d<0){vx+=m.nx*2.2;vy+=m.ny*2.2;}}
+  if(m.wk>0){vy*=1-.42*m.wk;vx+=Math.sin(p.y*.05+t*2.6+p.x*.013)*m.wk*.5;}
+  if(TURB>0){ // turbulence: strongest in the wake, some along the edges where the air is diverted
+    const edge=m.d<R*1.6?1-Math.max(0,m.d)/(R*1.6):0,w=Math.min(1,Math.max(m.wk*1.15,edge*.6));
+    if(w>.02){const c=curl(p.x,p.y),g=TURB*w*ws*.85;vx+=c[0]*g;vy+=c[1]*g;
+      if(m.wk<.97){const wl=mask.sample(p.x-10,p.y).wk,wr=mask.sample(p.x+10,p.y).wk;vx+=(wr-wl)*TURB*ws*.8;}}} // the air rolls in behind the obstacle
+  if(ptr){const dx=p.x-ptr.x,dy=p.y-ptr.y,d=Math.hypot(dx,dy),R2=42;if(d<R2*2){const nx=dx/(d||1),ny=dy/(d||1),w=1-Math.max(0,d-R2)/R2,dn=vx*nx+vy*ny;
+      if(dn<0){vx-=nx*dn*w;vy-=ny*dn*w;}if(d<R2){vx+=nx*1.5;vy+=ny*1.5;}}}
+  // the yacht
+  const rx=p.x-Y.sx,ry=p.y-Y.sy,k=Y.k;
+  if(rx*rx+ry*ry<(220*k)**2){
+    const qx=p.x-Y.cx,qy=p.y-Y.cy,q2=qx*qx+qy*qy,q=Math.sqrt(q2);
+    if(Y.G&&q<170*k){const f=Y.G/(q2+260*k*k)*(1-q/(170*k));vx+=-qy*f;vy+=qx*f;}
+    const[ds,snx,sny]=sailDist(p.x,p.y);
+    const S=16*k;if(ds<S&&Y.trim>.15){const w=(1-ds/S)*Math.min(1,Y.trim*1.6),dn=vx*snx+vy*sny;if(dn<0){vx-=snx*dn*w;vy-=sny*dn*w;}if(ds<3)vx+=snx*1.2,vy+=sny*1.2;}
+    const T=58*k;if(ds<T){const w=1-ds/T;p.cw=Math.max(p.cw,w*Y.trim);p.cb=Math.max(p.cb,w*(1-Y.trim));}
+    // a luffing sail sheds a ragged wake
+    if(Y.trim<.7&&ds<70*k&&ry>0){const w=(1-ds/(70*k))*(1-Y.trim);vx+=Math.sin(t*13+p.y*.2+p.x*.07)*w*.6;} // a luffing sail: a small ragged wake
+    const hd=Math.hypot(rx,ry),HR=Y.hull*k;if(hd<HR*2){const nx=rx/(hd||1),ny=ry/(hd||1),w=1-Math.max(0,hd-HR)/HR,dn=vx*nx+vy*ny;if(dn<0){vx-=nx*dn*w;vy-=ny*dn*w;}}
+  }
+  return[vx,vy,m.d];
+}
+
+function dimSky(){ // the photo shows behind the start (logo) and the finish, night in between
+  const vis=sel=>{const r=document.querySelector(sel).getBoundingClientRect();return Math.max(0,Math.min(1,(Math.min(H,r.bottom)-Math.max(0,r.top))/(H*.85)));};
+  const v=Math.max(vis('[data-wp=start]'),vis('[data-wp=finish]')*.75),o=(1-smooth(.15,.9,v))*.94;
+  if(Math.abs(o-(dimSky.o||0))>.004){dim.style.opacity=o.toFixed(3);dimSky.o=o;}}
+const dim=document.getElementById('dim');
+/* ---------- wheel tracks + dust (page space: they stay on the ground as you scroll) ---------- */
+const WH=[[-11,9],[11,9],[0,-14]],TRK=[[],[],[]],DUST=[],TRK_LIFE=2.4;let prevYP=null;
+const PUFF=(()=>{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d'),r=g.createRadialGradient(24,24,0,24,24,24);
+  r.addColorStop(0,'rgba(246,232,212,1)');r.addColorStop(.45,'rgba(246,232,212,.45)');r.addColorStop(1,'rgba(246,232,212,0)');g.fillStyle=r;g.fillRect(0,0,48,48);return c;})(); // one soft puff
+function tracks(dt){
+  const k=Y.k,ch=Math.cos(Y.h),sh=Math.sin(Y.h),px=Y.sx,py=yPage;
+  const vx=prevYP?(px-prevYP[0])/dt:0,vy=prevYP?(py-prevYP[1])/dt:0,sp=Math.hypot(vx,vy),jump=prevYP&&Math.hypot(px-prevYP[0],py-prevYP[1])>60;prevYP=[px,py];
+  for(let i=0;i<3;i++){const tr=TRK[i],wx=px+(WH[i][0]*ch-WH[i][1]*sh)*k,wy=py+(WH[i][0]*sh+WH[i][1]*ch)*k,l=tr[tr.length-1];
+    if(jump&&l)tr.push(null);
+    if(sp>6&&(!l||Math.hypot(wx-l.x,wy-l.y)>3))tr.push({x:wx,y:wy,t});
+    while(tr.length&&(!tr[0]||t-tr[0].t>TRK_LIFE))tr.shift();
+    // dust off the rear tyres: more with speed, a puff in turns; it is thrown back, then the wind takes it down the page
+    if(i<2&&!reduce){const n=dt*(sp/700)*(narrow?16:26)*(1+3*Math.abs(S.steer));let c=Math.floor(n)+(Math.random()<n%1?1:0);
+      while(c-->0&&DUST.length<(narrow?140:260)){const a=Math.random()*TAU,j=Math.random()*3*k;
+        DUST.push({x:wx+Math.cos(a)*j,y:wy+Math.sin(a)*j,vx:-vx*.18+(Math.random()-.5)*40,vy:-vy*.18+(Math.random()-.5)*40,age:0,life:1.3+Math.random()*1.5,r:(1.1+Math.random()*1.1)*k});}}}
+  const wv=ws*60*.85*gust();
+  for(let i=DUST.length-1;i>=0;i--){const d=DUST[i];d.age+=dt;if(d.age>d.life){DUST.splice(i,1);continue;}
+    const f=Math.min(1,dt*1.6);d.vx+=((Math.sin(d.y*.01+t*.7)*.35*wv)-d.vx)*f;d.vy+=(wv-d.vy)*f;d.x+=d.vx*dt;d.y+=d.vy*dt;}
+}
+function drawTracks(){
+  const oy=scrollY;cx.lineCap='round';cx.lineWidth=1.3;
+  for(const tr of TRK){for(let i=1;i<tr.length;i++){const a=tr[i-1],b=tr[i];if(!a||!b)continue;
+      const al=.3*(1-(t-b.t)/TRK_LIFE);if(al<=0)continue;cx.strokeStyle=`rgba(242,236,226,${al.toFixed(3)})`;
+      cx.beginPath();cx.moveTo(a.x,a.y-oy);cx.lineTo(b.x,b.y-oy);cx.stroke();}}
+  for(const d of DUST){const u=d.age/d.life,al=.55*Math.min(1,d.age*6)*(1-u)*(1-u),r=d.r*(2.2+u*6);
+    cx.globalAlpha=al;cx.drawImage(PUFF,d.x-r,d.y-oy-r,2*r,2*r);}
+  cx.globalAlpha=1;
+}
+
+/* ---------- step + draw ---------- */
+function step(dt){
+  t+=dt;frame++;
+  const sy=scrollY,d=lastSY-sy;
+  if(d!==0){lastSY=sy;maskDirty=true;
+    if(Math.abs(d)>H){for(const p of P)place(p,true);}
+    else for(const p of P){p.y+=d;const tr=p.tr;for(let i=1;i<tr.length;i+=STRIDE)tr[i]+=d;}
+    if(Math.abs(d)>.3){lastScrollT=t;scrollDir=d>0?-1:1;}}
+  vScroll+=(Math.abs(d)/Math.max(dt,1e-3)-vScroll)*Math.min(1,dt*6);
+  if(maskDirty||frame%24===0){mask.rebuild(W,H,obEls);maskDirty=false;}
+  ws=(1.9+prog*1.3);
+  updateYacht(dt);tracks(dt);locA+=((Y.trim>.35?1:0)-locA)*Math.min(1,dt*(Y.trim>.35?2:4));
+  for(const p of P){const[vx,vy,md]=field(p);const f=dt*60;p.x+=vx*f;p.y+=vy*f;p.life++;p.slow=(vy<ws*.35)?(p.slow||0)+1:0;p.cw*=.984;p.cb*=.983;
+    p.tr.push(p.x,p.y,p.cw,p.cb);if(p.tr.length>TRAIL*STRIDE)p.tr.splice(0,STRIDE);
+    const far=p.loc&&Math.hypot(p.x-Y.sx,p.y-Y.sy)>260*Y.k;
+    if(p.y>H+20||p.x<-30||p.x>W+30||p.y<-80||p.life>p.max||far||p.slow>40||(p.life>2&&md<-3&&Math.random()<.35))place(p,!p.loc&&Math.random()<.35);}
+  // course line drawn behind the yacht
+  line.style.strokeDashoffset=(LR-MV.atY(yPage).s)+'px';
+  if(cue){const show=prog<.015;if(cue.classList.contains('gone')===show)cue.classList.toggle('gone',!show);}
+  dimSky();
+  if(!reduce)sky.style.transform=skyTop?`scale(${1+prog*.12})`:`translate(${prog*4}%,${prog*5}%) scale(${1+prog*.35})`;
+}
+const BONE=[239,233,223],WHITE=[255,255,255],BLUE=[150,182,236];
+function col(w,b,a){const r=BONE[0]+(WHITE[0]-BONE[0])*w,g=BONE[1]+(WHITE[1]-BONE[1])*w,bb=BONE[2]+(WHITE[2]-BONE[2])*w;
+  const k=Math.min(1,b*1.15);return`rgba(${Math.round(r+(BLUE[0]-r)*k)},${Math.round(g+(BLUE[1]-g)*k)},${Math.round(bb+(BLUE[2]-bb)*k)},${a.toFixed(3)})`;}
+function drawAir(){
+  cx.lineCap='round';cx.lineJoin='round';
+  for(const p of P){const tr=p.tr,n=tr.length/STRIDE;if(n<6)continue;
+    const a=Math.min(1,p.life/50,(p.max-p.life)/50)*.3*(p.loc?locA:1);if(a<=0.002)continue;
+    const chunk=6;
+    for(let s=0;s<n-1;s+=chunk){const e=Math.min(n-1,s+chunk);let w=0,b=0;
+      for(let i=s;i<=e;i++){w+=tr[i*STRIDE+2];b+=tr[i*STRIDE+3];}const c=e-s+1;w/=c;b/=c;
+      const fade=.25+.75*(e/(n-1)),ex=tr[e*STRIDE]-Y.sx,ey=tr[e*STRIDE+1]-Y.sy,near=smooth(14*Y.k,52*Y.k,Math.hypot(ex,ey)); // the hull sits in clear air
+      cx.strokeStyle=col(w,b,Math.min(1,(a*(.08+.92*near)+(.75*w+.55*b)*(.35+.65*near)*(p.loc?locA:1))*fade));cx.lineWidth=1+(1.1*w+.6*b)*(.5+.5*near);
+      cx.beginPath();cx.moveTo(tr[s*STRIDE],tr[s*STRIDE+1]);for(let i=s+1;i<=e;i++)cx.lineTo(tr[i*STRIDE],tr[i*STRIDE+1]);cx.stroke();}}
+}
+function sailColor(a){return col(Y.trim,(1-Y.trim)*.9,a)}
+function drawSail(){
+  const p=Y.pts,k=Y.k,S=O.sail;
+  cx.save();cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='rgba(17,14,13,.55)';cx.lineWidth=(S==='glow'?2.4:1.8)*k+2.6;
+  cx.beginPath();cx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)cx.lineTo(p[i],p[i+1]);cx.stroke();cx.restore();
+  cx.lineCap='round';cx.lineJoin='round';
+  if(S==='cloth'){ // a cut of cloth: the cambered sail and a flatter foot, filled
+    cx.beginPath();cx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)cx.lineTo(p[i],p[i+1]);
+    const n=p.length/2-1;for(let i=n;i>=0;i--){const s=i/n,x=Y.mx+(p[n*2]-Y.mx)*s,y=Y.my+(p[n*2+1]-Y.my)*s;cx.lineTo(x*.55+p[i*2]*.45,y*.55+p[i*2+1]*.45);}
+    cx.closePath();cx.fillStyle=sailColor(.85);cx.fill();
+    cx.strokeStyle=sailColor(1);cx.lineWidth=1.2*k;cx.beginPath();cx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)cx.lineTo(p[i],p[i+1]);cx.stroke();
+  }else{
+    if(S==='glow'){cx.save();cx.shadowColor=col(Y.trim,1-Y.trim,.95);cx.shadowBlur=12*k;}
+    cx.strokeStyle=sailColor(S==='glow'?1:.95);cx.lineWidth=(S==='glow'?2.4:1.8)*k;
+    cx.beginPath();cx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)cx.lineTo(p[i],p[i+1]);cx.stroke();
+    if(S==='glow')cx.restore();
+  }
+  if(S==='tell'){ // two telltales off the leech: streaming when trimmed, flopping when luffing
+    const n=p.length-2,lx=p[n],ly=p[n+1],ex=p[n]-p[n-2],ey=p[n+1]-p[n-1],el=Math.hypot(ex,ey)||1,dx=ex/el,dy=ey/el;
+    for(const side of [-1,1]){const col2=side*(Y.alpha>=0?1:-1)>0?'rgba(126,196,146,.95)':'rgba(214,104,92,.95)';
+      cx.strokeStyle=col2;cx.lineWidth=1.3*k;cx.beginPath();cx.moveTo(lx+Y.nX*side*1.5*k,ly+Y.nY*side*1.5*k);
+      for(let i=1;i<=6;i++){const s=i/6,wob=Math.sin(TAU*(s*1.2-t*(2+3*(1-Y.trim))))*(2+7*(1-Y.trim))*s*k,
+          fx=dx*Y.trim+(0)*(1-Y.trim),fy=dy*Y.trim+(1)*(1-Y.trim);
+        cx.lineTo(lx+fx*12*k*s+(-fy)*wob+Y.nX*side*1.5*k,ly+fy*12*k*s+fx*wob+Y.nY*side*1.5*k);}
+      cx.stroke();}
+  }
+}
+function drawHull(){
+  const k=Y.k,Yt=O.yacht;cx.save();cx.translate(Y.sx,Y.sy);cx.rotate(Y.h);cx.scale(k,k);
+  if(Yt==='wheels'){ // the flow HUD's yacht: only the three tyres (the front one steers), a dot for the mast
+    cx.fillStyle='#f2ece2';
+    const tyre=(x,y,a)=>{cx.save();cx.translate(x,y);cx.rotate(a);cx.beginPath();if(cx.roundRect)cx.roundRect(-1.8,-4.2,3.6,8.4,1.8);else cx.rect(-1.8,-4.2,3.6,8.4);cx.fill();cx.restore();};
+    tyre(-11,9,0);tyre(11,9,0);tyre(0,-14,S.steer);
+    cx.fillStyle='#e9a25a';cx.beginPath();cx.arc(0,-4,1.6,0,TAU);cx.fill();}
+  else if(Yt==='arrow'){cx.fillStyle='rgba(242,236,226,.72)';cx.beginPath();cx.moveTo(0,-13);cx.lineTo(7,8);cx.lineTo(-7,8);cx.closePath();cx.fill();
+    cx.strokeStyle='rgba(233,162,90,.45)';cx.lineWidth=1/k;cx.beginPath();cx.arc(0,0,22,0,TAU);cx.stroke();}
+  else if(Yt==='plan'){ // a land yacht seen from above: spine, rear axle, three wheels, seat pod
+    cx.strokeStyle='#f2ece2';cx.lineWidth=1.3/k*1.1;cx.lineCap='round';
+    cx.beginPath();cx.moveTo(0,-17);cx.lineTo(0,11);cx.moveTo(-13,9);cx.lineTo(13,9);cx.stroke();
+    cx.fillStyle='#f2ece2';[[-14.5,5.5],[11.5,5.5],[-1.5,-20]].forEach(([x,y])=>cx.fillRect(x,y,3,y<0?6:7));
+    cx.fillStyle='#110e0d';cx.beginPath();cx.ellipse(0,4,4.2,7,0,0,TAU);cx.fill();cx.stroke();
+    cx.fillStyle='#e9a25a';cx.beginPath();cx.arc(0,-7,1.8,0,TAU);cx.fill();}
+  else if(Yt==='brush'){ // one ink stroke for the hull, a dab for the axle
+    cx.fillStyle='rgba(242,236,226,.95)';cx.beginPath();cx.moveTo(0,-18);cx.quadraticCurveTo(5.5,-3,2.6,12);cx.quadraticCurveTo(0,14,-2.6,12);cx.quadraticCurveTo(-5.5,-3,0,-18);cx.fill();
+    cx.strokeStyle='rgba(242,236,226,.9)';cx.lineCap='round';cx.lineWidth=2.6;cx.beginPath();cx.moveTo(-12,9.5);cx.quadraticCurveTo(0,7,12,10);cx.stroke();
+    cx.lineWidth=1;cx.beginPath();cx.moveTo(-13,12);cx.lineTo(-11,8);cx.moveTo(13,12.5);cx.lineTo(11,8.5);cx.stroke();}
+  else if(Yt==='kite'){ // the yacht as a wing: a delta that carries the sail
+    cx.fillStyle='rgba(242,236,226,.16)';cx.strokeStyle='rgba(242,236,226,.9)';cx.lineWidth=1.1;
+    cx.beginPath();cx.moveTo(0,-16);cx.lineTo(13,10);cx.quadraticCurveTo(0,4,-13,10);cx.closePath();cx.fill();cx.stroke();
+    cx.beginPath();cx.moveTo(0,-16);cx.lineTo(0,7);cx.stroke();}
+  else{cx.fillStyle='#e9a25a';cx.beginPath();cx.arc(0,0,2.2,0,TAU);cx.fill();}
+  cx.restore();
+  if(Yt==='plan'){cx.strokeStyle='rgba(233,162,90,.85)';cx.lineWidth=1.2*k;const p=Y.pts,n=p.length-2;cx.beginPath();cx.moveTo(Y.mx,Y.my);cx.lineTo(p[n],p[n+1]);cx.stroke();}
+}
+function draw(){cx.clearRect(0,0,W,H);
+  if(O.mask==='1')mask.paint(cx,'rgba(233,162,90,.28)');
+  drawAir();drawTracks();drawHull();drawSail();}
+
+/* ---------- language: English / Spanish (voseo, like the game) ---------- */
+const EN={},ES={
+  fm:'El ojo de la tormenta',fh:'Navegá con nosotros',fl:'¡Empezá tu viaje ahora!',fb:'Agregá Upwind a deseados en Steam',
+  fc:'Prensa, negocios y eventos · <a href="mailto:press@contraviento.studio">press@contraviento.studio</a> · <a href="https://impress.games/press-kit/contraviento/upwind" target="_blank" rel="noopener">Kit de prensa</a> · <a href="https://www.instagram.com/upwind.game/" target="_blank" rel="noopener">Instagram</a>',
+  m4:'Éter <span>El Cortante</span>',h4:'Reconocimientos y apoyo',aw:'Premios y selecciones',sp:'Con el apoyo de',
+  m3:'Pasado <span>Las profundidades</span>',h3:'Atravesá un mundo gobernado por el viento',
+  m2:'Armonista <span>Catedral</span>',h2:'Viví el carrovelismo',l2s:'con mecánicas de juego únicas',
+  m1:'Presente <span>El refugio de Vayu</span>',h1:'Sentí el viento',l1s:'en una simulación inmersiva',
+  tag:'Una aventura de carrovelismo.',sb:'Agregar a deseados en Steam',
+  sl:'<a href="https://impress.games/press-kit/contraviento/upwind" target="_blank" rel="noopener">Kit de prensa</a> · <a href="mailto:press@contraviento.studio">Contacto</a>',
+  tm:'Tráiler',tw:'Ver en YouTube',tp:'Reproducir el tráiler',
+  cb:'Subí',cs:'para navegar hacia la tormenta',
+  a_arch:'El velero pasa bajo un arco de cristal.',a_vigil:'Vayu, junto al velero, mira la columna de tormenta.',a_canyon:'El velero remonta un cañón entre líneas de viento.',a_run:'Vayu corre sobre la arena encendida.'};
+document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);document.querySelectorAll('[data-tl]').forEach(e=>EN[e.dataset.tl]=e.getAttribute('aria-label'));document.querySelectorAll('[data-ta]').forEach(e=>EN[e.dataset.ta]=e.alt);
+let lang='en';try{lang=qs.get('lang')||localStorage.getItem('cv.lang')||(/^es/i.test(navigator.language||'')?'es':'en')}catch(_){}
+function setLang(l,re){lang=l==='es'?'es':'en';const D=lang==='es'?ES:EN;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=D[e.dataset.t];if(v!=null&&e.innerHTML!==v)e.innerHTML=v;});
+  document.querySelectorAll('[data-ta]').forEach(e=>{const v=D[e.dataset.ta];if(v!=null)e.alt=v;});
+  document.querySelectorAll('[data-tl]').forEach(e=>{const v=D[e.dataset.tl];if(v!=null)e.setAttribute('aria-label',v);});
+  document.documentElement.lang=lang;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  try{localStorage.setItem('cv.lang',lang)}catch(_){}
+  if(re){buildPath();size();buildMoves();maskDirty=true;}} // text sizes change: course + air shapes follow
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b&&b.dataset.lang!==lang)setLang(b.dataset.lang,true);});
+setLang(lang,false);
+
+/* trailer: the YouTube player is created only on a press (no third-party load before that) */
+/* where the host forbids embedded players (a sandboxed preview, a strict CSP) the card turns into a plain link to YouTube */
+let ytOpen=null;
+function ytFallback(el){if(el.dataset.fb)return;el.dataset.fb=1;const a=document.createElement('a');a.className='ytout';a.target='_blank';a.rel='noopener';
+  a.href='https://www.youtube.com/watch?v='+el.dataset.yt;a.textContent=(lang==='es'?ES.tw:EN.tw)+' ↗';el.replaceChildren(el._poster,a);maskDirty=true;}
+addEventListener('securitypolicyviolation',e=>{if(ytOpen&&/youtube/i.test(e.blockedURI||''))ytFallback(ytOpen);});
+document.querySelectorAll('.yt').forEach(el=>{const id=el.dataset.yt;el._poster=el.querySelector('img');
+  el.parentNode.querySelectorAll('.ytlink').forEach(a=>a.href='https://www.youtube.com/watch?v='+id);
+  el.addEventListener('click',e=>{if(el.querySelector('iframe')||e.target.closest('.ytout'))return;const f=document.createElement('iframe');ytOpen=el;
+    f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&hl=${lang}`;f.title='Upwind trailer';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+    let ok=false;f.addEventListener('load',()=>ok=true);setTimeout(()=>{if(!ok)ytFallback(el);},6000);
+    el.replaceChildren(f);maskDirty=true;});});
+
+let last=performance.now();
+function loop(now){const dt=Math.min(1/30,Math.max(1/240,(now-last)/1000));last=now;step(dt);draw();requestAnimationFrame(loop);}
+let started=false,userScrolled=false;
+addEventListener('wheel',()=>userScrolled=true,{passive:true});addEventListener('touchstart',()=>userScrolled=true,{passive:true});addEventListener('keydown',()=>userScrolled=true);
+function relayout(){setSky();TRK.forEach(a=>a.length=0);DUST.length=0;prevYP=null;const atBottom=!userScrolled;buildPath();if(atBottom)scrollTo(0,document.documentElement.scrollHeight);lastSY=scrollY;size();buildMoves();resetSail();maskDirty=true;}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+addEventListener('resize',relayout);
+document.querySelectorAll('img').forEach(i=>{if(!i.complete)i.addEventListener('load',()=>{maskDirty=true;},{once:true})});
+document.fonts&&document.fonts.ready.then(relayout);
+addEventListener('load',relayout);
+relayout();
+for(const p of P)place(p,true);
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)ptr={x:e.clientX,y:e.clientY}},{passive:true});
+addEventListener('pointerleave',()=>ptr=null);addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr=null});
+window.__tick=(n,scrollBy)=>{for(let i=0;i<n;i++){if(scrollBy)scrollTo(0,scrollY+scrollBy);step(1/60);}draw();const ms=MV.state;return{trim:+Y.trim.toFixed(2),h:Math.round(Y.h/D2R),v:Math.round(O.man==='plan'?ms.v:S.v),mode:O.man==='plan'?ms.mode+(ms.kind?':'+ms.kind:''):S.mode,prog:+prog.toFixed(3),sx:Math.round(Y.sx),sy:Math.round(Y.sy),dust:DUST.length}};
+window.__path=()=>path;
+if(reduce){for(let i=0;i<90;i++)step(1/60);draw();addEventListener('scroll',()=>{for(let i=0;i<20;i++)step(1/60);draw()},{passive:true});}
+else requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
