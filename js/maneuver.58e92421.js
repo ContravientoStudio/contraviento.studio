@@ -47,7 +47,10 @@ function Maneuver(o){
     uR:(narrow?28:35)*k,      // turn-round radius
     pivotR:20*k,pivotV:120*k, // the nose falling off from head to wind: radius, speed cap until 60 deg off
     acc:1900*k,dec:1800*k,vStartMin:150*k,vCreep:22*k,
-    ratio:1.5,vRef:320*k      // yacht speed / true wind at full speed (apparent wind)
+    ratio:1.5,vRef:320*k,     // yacht speed / true wind at full speed (apparent wind)
+    // the sail conveys force (Diego 2026-11-22: "the sail looks loose"): sheet / boom snap, sheet held in on a glide
+    // snap 1 = new, 0 = the rounds 4-6 feel (sheet 10-15/s, boom 7/s, tau 3-4/s, glide half eased)
+    snap:1,sheetRate:32,boomRate:24,tauRate:10,glideSheetV:.3 // glide: sheet stays in while v > this x vRef; fills at 5-11 deg (was 9-19)
   },o.P||{});
   let R=null,SL=0,H=900,tt=0,TK=[],eTp=null,veT=0;let rush=0;const YAW=()=>P.yawMax*D2R*(1+(P.yawRush-1)*rush);
   const M={leash:0,hv:0,mode:'stopped',dir:1,e:0,ve:0,x:0,y:0,h:0,v:0,man:null,kind:'',trim:0,boom:0,A:0,tau:0,railT:9};
@@ -223,13 +226,14 @@ function Maneuver(o){
         M.leash=(M.leash||0)+1;}}
     // the sheet: in on the rail; eased to stop; eased while the nose falls off, sheeted in as it bears away
     const m=M.man,u=m?Math.min(1,m.dd/m.L):0,ah=Math.abs(M.h);
-    const tauT=M.mode==='rail'?(idle?.45:1):M.mode==='stopped'?0:m.kind==='stop'?1-sm(0,.4,u):m.kind==='start'?Math.max(sm(45*D2R,80*D2R,ah),m.dd>m.pivotL?1:0):1;
-    M.tau+=(tauT-M.tau)*Math.min(1,dt*(tauT>M.tau?3:4));
+    const sn=P.snap>0,tauT=M.mode==='rail'?(idle?(sn&&M.v>P.glideSheetV*P.vRef?1:.45):1):M.mode==='stopped'?0:m.kind==='stop'?1-sm(0,.4,u):m.kind==='start'?Math.max(sm(45*D2R,80*D2R,ah),m.dd>m.pivotL?1:0):1;
+    M.tau+=(tauT-M.tau)*Math.min(1,dt*(sn?P.tauRate:tauT>M.tau?3:4));
     // apparent wind (true wind from straight up the page)
     const r=P.ratio*Math.min(1,M.v/P.vRef),hf=Math.atan2(r*Math.sin(M.h),1+r*Math.cos(M.h)),A=wrap(M.h-hf),aa=Math.abs(A);
-    M.A=A;const eff=M.tau*sm(9*D2R,19*D2R,aa);M.trim+=(eff-M.trim)*Math.min(1,dt*(eff<M.trim?15:10));
+    M.A=A;const eff=M.tau*(sn?sm(5*D2R,11*D2R,aa):sm(9*D2R,19*D2R,aa)); // snap: fills as soon as it is off the wind
+    M.trim+=(eff-M.trim)*Math.min(1,dt*(sn?P.sheetRate:eff<M.trim?15:10));
     const bLoose=wrap(-A),bTrim=-(A>=0?1:-1)*Math.max(3*D2R,aa-13*D2R),bT=bLoose+wrap(bTrim-bLoose)*eff;
-    M.boom=wrap(M.boom+wrap(bT-M.boom)*Math.min(1,dt*7));M.boom=clamp(M.boom,-85*D2R,85*D2R);
+    M.boom=wrap(M.boom+wrap(bT-M.boom)*Math.min(1,dt*(sn?P.boomRate:7)));M.boom=clamp(M.boom,-85*D2R,85*D2R);
     const dhv=wrap(M.h-M.hv),cap=P.yawMax*D2R*3*dt;M.hv=wrap(M.hv+clamp(dhv,-cap,cap));
     return M;
   }

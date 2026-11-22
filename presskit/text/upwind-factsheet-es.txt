@@ -1,0 +1,103 @@
+Upwind — Press kit
+Navegación. En tierra firme.
+
+Actualizado: 22 de noviembre de 2026
+
+== Ficha técnica ==
+Desarrollador: Contraviento
+Editor: Autopublicado
+Con sede en: Buenos Aires, Argentina
+Fecha de lanzamiento: PC: a confirmar
+Plataforma: PC (Steam)
+Estado: En desarrollo, previo al lanzamiento
+Precio: A confirmar
+Géneros: Aventura, Indie, Exploración, Atmosférico
+Jugadores: Un jugador
+Idiomas: Inglés, español
+Motor: Unreal Engine 5
+Steam: https://store.steampowered.com/app/4103810/Upwind/
+Sitio web: https://contraviento.studio/
+Contacto: press@contraviento.studio
+
+== Descripción corta ==
+Upwind es una aventura de carrovelismo en la que tenés que dominar mecánicas inspiradas en la navegación en un viaje para sanar un mundo roto.
+
+== Sobre el juego ==
+Upwind es una aventura de carrovelismo en la que tenés que dominar mecánicas inspiradas en la navegación en un viaje para sanar un mundo roto.
+Ajustá tu vela, incliná tu cuerpo y dominá el viento para atravesar un mundo implacable, y alcanzar El Cortante.
+
+El carrovelismo es un deporte de culto que combina el arte de navegar con el vértigo del karting, y casi nadie llega a experimentarlo.
+En Upwind, piloteás un carrovela personalizable (un velero de tierra) a través de un mundo extraño y desolado, moldeado por completo por el viento.
+Personalizá tu carrovela. Personalizá tu carrovela para enfrentar peligros propios de cada entorno… o solo por estética.
+Navegá distintos escenarios. Navegá por entornos hostiles, trazando tu ruta entre zonas, cada una con sus propios desafíos de navegación.
+Descifrá el pasado. Encontrá las ruinas de civilizaciones caídas y usá su conocimiento de la naturaleza para mejorar tu carro y alcanzar nuevas zonas de condiciones cada vez más extremas, en tu intento por alcanzar El Cortante.
+
+== Características ==
+- Experiencia de carrovelismo: Trabajamos duro para que fuera inmersiva y te acerque lo más posible a la experiencia real.
+- Mecánicas inspiradas en la navegación: Navegar en Upwind es como navegar en la vida real, pero es mucho más accesible.
+- El viento como mecánica: El viento moldea cada recorrido y cambia de formas sorprendentes. Algunas solo las vas a descubrir en el viaje.
+- Carrovela personalizable: Fabricá y equipá piezas con recursos y conocimientos recolectados: ruedas para arena, esquíes, velas especiales y partes secretas.
+- Terreno variado: Cada zona pide su propia forma de navegar.
+- Huellas del pasado: Las ruinas de quienes vinieron antes marcan el camino.
+
+== Historia ==
+Upwind empezó con una pregunta simple: ¿y si pudieras sentir cómo es el carrovelismo? Es un deporte real (rápido, brutal y completamente dependiente del viento), pero casi nadie llega a probarlo.
+Nació como el proyecto de un solo desarrollador y, a medida que fue ganando validación y apoyo de ADVA y Orillas Nuevas, creció hasta convertirse en un equipo completo y en una aventura de carrovelismo. En 2025, Upwind ganó el premio a Mejor MPVP en EVA (la expo más grande de Argentina).
+
+== Tráiler ==
+Tráiler de gameplay (en inglés): https://www.youtube.com/watch?v=LHZCQs_Ar84
+
+== Premios y selecciones ==
+- Selección oficial, nominado · Excelencia en audio — IDA, 1 de agosto de 2026
+- Selección oficial · Programa de mentorías — IncuBAte · Gobierno de Buenos Aires, 14 de julio de 2026
+- Selección oficial, EVA Play 2026 — EVA Play, 2026
+- Distinción — Sello Buen Diseño, 2026
+- Ganador · Mejor MPVP — EVA, 8 de noviembre de 2025
+- Beneficiario de subsidio de desarrollo — Orillas Nuevas · Embajada de Francia, 5 de noviembre de 2025
+- Selección oficial · Programa de mentorías — ADVA, 30 de abril de 2025
+- Selección para la Steam Sale — IDA
+
+Con el apoyo de: IncuBAte, Fondo Enlace, Ambassade de France, Institut Français, Fundación Williams, Fundación Medifé
+Hecho con: Unreal Engine, FMOD. Hecho con FMOD Studio de Firelight Technologies Pty Ltd.
+
+== Sobre Contraviento ==
+Contraviento es un estudio independiente con sede en Buenos Aires.
+Nuestra visión es hacer juegos de alta calidad, con conceptos originales e identidad propia.
+
+== Créditos ==
+Diego Schvartzman — Game Direction, Development, Tech Art
+Jonathan Junyent — Art Direction
+Maxi Morales — Music & Sound Design
+Thomas Basualdo — Game Designer / Producer
+Ivan Zanorin — Lead 3D Art
+Sol Azpiroz — Lead Concept Artist
+Bruno Galeano Marchese — Concept Artist
+Gastón Johansen — UI / UX Designer
+Matías de la Cruz — 3D Artist
+Martín Lacunza — Game / Level Designer
+Franco D'Amico — Game / Level Designer
+Aixa Pascal — 3D Artist
+Seba Azcurra — 3D Artist
+Nahuel Pochelú — Concept Artist
+Cinthia Cañete — Marketing
+Mario (Zyonky) — 3D Artist
+Eber Riera — 3D Artist
+Carlos Zuniga — 3D Artist
+Lucas Valdez — 3D Artist
+Maica Prados — 3D Artist
+Joanatan Vogel — 3D Character Artist
+Martín Pelaez — Concept Artist
+Rodrigo Olivera — Character Concept Artist
+Franco Vaca — Concept Artist
+Juan Sibilla — Level Designer
+Mateo Tedín — Sr Concept Artist
+Nano Bevacqua — Cinematic Consultant
+Juan Martín Hsu — Cinematic Consultant
+
+== Seguinos ==
+Instagram: https://www.instagram.com/upwind.game/
+X / Twitter: https://x.com/UpwindGame
+LinkedIn: https://ar.linkedin.com/company/contravientostudio
+Linktree: https://linktr.ee/upwind.game
+
+Todo el material de esta página se puede usar libremente para cubrir Upwind.

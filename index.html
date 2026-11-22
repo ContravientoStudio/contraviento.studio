@@ -6,7 +6,8 @@
 <title>Upwind · A land-sailing adventure by Contraviento</title>
 <meta name="description" content="Upwind is a land-sailing adventure across a world ruled by the wind: trim, lean into the gusts and tack your way toward The Shear. By Contraviento, an independent studio in Buenos Aires. Wishlist on Steam.">
 <link rel="canonical" href="https://contraviento.studio/">
-<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="icon" type="image/svg+xml" href="assets/contraviento-icon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#110e0d">
 <meta property="og:type" content="website">
@@ -101,6 +102,13 @@ p{margin:0 0 14px}
 .yt .ytout{position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;background:var(--bone);color:var(--ink);padding:14px 22px;border-radius:999px;font:700 14px/1 var(--wide);font-stretch:118%;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .ytl{margin:12px 0 0;font:500 12px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase}.ytl a{color:var(--bone-2)}
 :focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+/* studio sign (Contraviento lockup from the mark studio, tools/build_logo.py): top left of the first screen, opposite the
+   language switch, scrolls away with it (fixed, it slid over the headings); again at the finish, above the copyright */
+.start{position:relative}
+.studio{position:absolute;z-index:3;top:max(8px,env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));line-height:0;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.studio img{height:42px;width:auto;display:block}
+.sign{margin:34px 0 0;line-height:0}.sign img{height:44px;width:auto;display:inline-block}
+@media (max-width:700px){.studio img{height:32px}.sign img{height:36px}}
 /* language switch: two quiet letters top right */
 .lang{position:fixed;z-index:8;top:max(14px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:2px;font:600 12px/1 var(--wide);letter-spacing:.14em}
 .lang button{background:none;border:0;color:var(--bone-2);font:inherit;letter-spacing:inherit;padding:8px 7px;cursor:pointer;text-shadow:0 1px 8px #000}
@@ -147,11 +155,13 @@ p{margin:0 0 14px}
       <h2 data-ob="text" data-t="fh">Sail with us</h2>
       <p class="lead" data-ob="text" data-t="fl">Start your journey early!</p>
       <p><a class="btn" href="https://store.steampowered.com/app/4103810/Upwind" target="_blank" rel="noopener" data-ob="pill" data-t="fb">Wishlist Upwind on Steam</a></p>
-      <p class="contact" data-ob="text" data-t="fc">Press, business and events · <a href="mailto:press@contraviento.studio">press@contraviento.studio</a> · <a href="https://impress.games/press-kit/contraviento/upwind" target="_blank" rel="noopener">Press kit</a> · <a href="https://www.instagram.com/upwind.game/" target="_blank" rel="noopener">Instagram</a></p>
+      <p class="contact" data-ob="text" data-t="fc">Press, business and events · <a href="mailto:press@contraviento.studio">press@contraviento.studio</a> · <a href="presskit/">Press kit</a> · <a href="https://www.instagram.com/upwind.game/" target="_blank" rel="noopener">Instagram</a></p>
+      <p class="sign"><img src="assets/contraviento-logo-bone.svg" width="16400" height="3320" alt="Contraviento" data-ob="alpha"></p>
       <p class="foot" data-ob="text">© 2026 Contraviento · Buenos Aires</p>
     </div>
   </section>
-  <section class="leg r marks"><figure class="band"><picture><source media="(max-width: 700px)" srcset="assets/shot-arch-45-640.webp 640w, assets/shot-arch-45-860.webp 860w" sizes="100vw"><img src="assets/shot-arch-1200.webp" srcset="assets/shot-arch-720.webp 720w, assets/shot-arch-1200.webp 1200w, assets/shot-arch-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="The yacht sails under a crystal arch." data-ta="a_arch" loading="lazy" style="object-position:62% 50%"></picture></figure><div class="blk" data-lane="r">
+  <!-- text in the LEFT lane: the yacht sits at 56-71 % of this picture, under a right-lane block at every desktop shape -->
+  <section class="leg marks"><figure class="band"><picture><source media="(max-width: 700px)" srcset="assets/shot-arch-45-640.webp 640w, assets/shot-arch-45-860.webp 860w" sizes="100vw"><img src="assets/shot-arch-1200.webp" srcset="assets/shot-arch-720.webp 720w, assets/shot-arch-1200.webp 1200w, assets/shot-arch-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="The yacht sails under a crystal arch." data-ta="a_arch" loading="lazy" style="object-position:40% 50%"></picture></figure><div class="blk" data-lane="l">
     <p class="meta" data-ob="text" data-t="m4">Aether <span>The Shear</span></p>
     <h2 data-ob="text" data-t="h4">Recognition and support</h2>
     <p class="lab" data-ob="text" data-t="aw">Awards and selections</p>
@@ -185,17 +195,18 @@ p{margin:0 0 14px}
     </div>
   </section>
   <section class="start" data-wp="start">
+    <div class="studio"><img src="assets/contraviento-logo-bone.svg" width="16400" height="3320" alt="Contraviento"></div>
     <div class="blk" data-lane="l">
       <h1 style="margin:0"><img class="logo" src="assets/upwind-logo-1200.webp" width="1200" height="523" alt="Upwind" data-ob="alpha"></h1>
       <p class="tag" data-ob="text" data-t="tag">A land-sailing adventure.</p>
-      <div class="ctas"><a class="btn" href="https://store.steampowered.com/app/4103810/Upwind" target="_blank" rel="noopener" data-ob="pill" data-t="sb">Wishlist on Steam</a><span class="tl" data-ob="text" data-t="sl"><a href="https://impress.games/press-kit/contraviento/upwind" target="_blank" rel="noopener">Press kit</a> · <a href="mailto:press@contraviento.studio">Contact</a></span></div>
+      <div class="ctas"><a class="btn" href="https://store.steampowered.com/app/4103810/Upwind" target="_blank" rel="noopener" data-ob="pill" data-t="sb">Wishlist on Steam</a><span class="tl" data-ob="text" data-t="sl"><a href="presskit/">Press kit</a> · <a href="mailto:press@contraviento.studio">Contact</a></span></div>
     </div>
   </section>
 </main>
 <div class="cue" id="cue" aria-hidden="true"><div class="ch"><i></i><i></i><i></i></div><b data-t="cb">Scroll up</b><small data-t="cs">to sail toward the storm</small></div>
 <nav class="lang" aria-label="Language"><button data-lang="en" lang="en">EN</button><button data-lang="es" lang="es">ES</button></nav>
-<script src="js/airmask.1f5b632b.js"></script>
-<script src="js/maneuver.faf1e6ca.js"></script>
+<script src="js/airmask.09c670af.js"></script>
+<script src="js/maneuver.58e92421.js"></script>
 <script>
 (()=>{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -205,6 +216,9 @@ const svg=document.getElementById('track'),line=document.getElementById('line'),
 const sky=document.getElementById('sky');
 const obEls=[...document.querySelectorAll('[data-ob]')];
 const cue=document.getElementById('cue');
+// opened from disk (file://) a folder link shows a file listing: go to its index.html instead (press kit links)
+document.addEventListener('click',e=>{if(location.protocol!=='file:')return;const a=e.target.closest('a[href$="/"]');
+  if(!a||/^[a-z]+:/i.test(a.getAttribute('href')))return;e.preventDefault();location.href=a.href+'index.html';});
 const mask=AirMask({cell:5,wake:170,dir:'down',textPad:4});
 
 /* ---------- options (concept only) ---------- */
@@ -282,7 +296,7 @@ function place(p,any){p.tr.length=0;p.life=0;p.cw=0;p.cb=0;
   else if(any){p.x=Math.random()*W;p.y=Math.random()*H;}
   else{p.x=Math.random()*W;p.y=-10-Math.random()*30;}}
 function size(){DPR=Math.min(2,devicePixelRatio||1);W=document.documentElement.clientWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
-  const n=npart();let g=P.filter(p=>!p.loc);while(g.length<n)g.push(spawn(true));g.length=n;
+  const n=AIR?0:npart();let g=P.filter(p=>!p.loc);while(g.length<n)g.push(spawn(true));g.length=n;
   const loc=P.filter(p=>p.loc);const nl=narrow?12:20;while(loc.length<nl)loc.push(spawn(true,true));loc.length=nl;P=g.concat(loc);maskDirty=true;}
 function gust(){return 1+.4*Math.max(0,Math.sin(t*.37))**3+.1*Math.sin(t*1.3)}
 
@@ -331,7 +345,7 @@ function sailSim(dt){
 }
 /* the page anchor the scroll asks the yacht to sail to: 50 % of the view height at the bottom of the page, 15 % at the top */
 function anchorY(){const max=docH-H;prog=max>0?1-scrollY/max:0;return Math.max(yFinish,Math.min(yStart,scrollY+H*(.5-.35*prog)));}
-function buildMoves(){MV=Maneuver({k:narrow?1.25:1.75,narrow,W});MV.build(path,H);MV.reset(anchorY());
+function buildMoves(){MV=Maneuver({k:narrow?1.25:1.75,narrow,W,P:{snap:SAIL_SNAP}});MV.build(path,H);MV.reset(anchorY());
   const R=MV.rail();let d='M'+R.x[0].toFixed(1)+' '+R.y[0].toFixed(1);for(let i=3;i<R.n;i+=3)d+=' L'+R.x[i].toFixed(1)+' '+R.y[i].toFixed(1);
   d+=' L'+R.x[R.n-1].toFixed(1)+' '+R.y[R.n-1].toFixed(1);line.setAttribute('d',d);ghost.setAttribute('d',d);LR=MV.length();line.style.strokeDasharray=LR;}
 function oldTrim(dt){ // rounds 3 / 3b: sail from the true wind angle
@@ -357,7 +371,7 @@ function updateYacht(dt){
   Y.nX=nX;Y.nY=nY;
   const Lb=(O.yacht==='kite'?32:30)*k,tr=Y.trim,luff=1-tr;Y.pts.length=0;
   for(let i=0;i<=8;i++){const s=i/8;
-    const off=4*s*(1-s)*.15*Lb*tr+luff*Math.sin(TAU*(1.4*s-3.1*t))*.2*Lb*s*(.6+.4*Math.sin(t*1.7));
+    const off=4*s*(1-s)*.15*Lb*tr+(SAIL_SNAP?luff*luff:luff)*Math.sin(TAU*(1.4*s-3.1*t))*.2*Lb*s*(.6+.4*Math.sin(t*1.7));
     Y.pts.push(Y.mx+cX*Lb*s+nX*off,Y.my+cY*Lb*s+nY*off);}
   // circulation: the flow speeds up along the lee side of a trimmed sail
   const pnx=-nY,pny=nX;const sgn=(pnx*cX+pny*cY)>=0?1:-1;
@@ -404,6 +418,257 @@ function field(p){
   return[vx,vy,m.d];
 }
 
+/* ---------- AIR VARIANTS (S890): the main menu / splash air on the page ----------
+   The game's main menu (LOSPauseMenuAirflow, S267 / S376) and the boot splash (S812-S877) draw the air as STREAKLINES:
+   a rake of nozzles beyond the edge puffs smoke at a steady rate, each nozzle's puffs stay one chain, and the space between
+   neighbouring chains is painted as one soft translucent sheet whose opacity follows how much the air bunches (compressed =
+   brighter, spread = thinner), splatted onto a coarse grid and blurred, so nothing can shard. The chains part round the
+   bodies on a divergence-free field (stream function), eddies ride on top in the wakes. Here the rake sits above the page
+   and the wind blows down it.
+   AIR   0 = the round 3-6 particle lines (the live site before S890); default 1 Veil (Diego's pick 2026-11-22; the blind
+         review had preferred 3)
+         1 = Veil  : the main menu's own air at its game values (even veil, faint stream lines, mild wakes)
+         2 = Wake smoke : clear air, and smoke only where the air was churned: it peels off the letters, text and the
+                 sail, rolls in eddies and thins out as it settles (the splash cards' wakes, no lines)
+         3 = Rake  : the menu's stream lines as a wind-tunnel smoke rake (every streakline drawn, irregular spacing,
+                 brighter where it bunches, thinner over the pictures) + a little of the veil where the air was churned
+   URL ?air=0..3 (or #air-N). Knobs (URL name in brackets):
+   AIR_AMT     [airamt]  overall strength, 0 = no air, 1 = default, 2 = twice
+   TURB        [turb]    wake turbulence (shared with AIR 0), 0 = laminar, 1 = default, 2-3 = gusty
+   AIR_LINES   [lines]   stream line strength x (0 = none)
+   AIR_DENSITY [density] streaklines per width (1 = the menu's 29 px spacing at 1080 high, .7 = fewer / cheaper)
+   AIR_SPEED   [airspeed] wind speed x, .3..3 (1 = default; the page wind still builds from the start to the storm);
+                         live slider: add ?knobs to the URL (it also writes ?airspeed= so a reload keeps the value)
+   AIR_MEANDER [meander] slow sideways swing of the free stream, drawn (0 = straight down: reads as rain, 1 = +-14 deg)
+   AIR_SETTLE  [settle]  churned air settles back onto its own line once out of the wake in ~1 s (S877's relam idea;
+                         0 = the menu: a scrambled chain stays scrambled until it leaves the screen)
+   AIR_PHOTO   [photo]   veil strength over the game's pictures (photo bands, the background shot at the start / finish):
+                         1 = same as on the night, .35 = default (a full veil turned the pictures milky) */
+let AIR=1,AIR_AMT=1,AIR_LINES=1,AIR_DENSITY=1,AIR_SPEED=1,AIR_MEANDER=1,AIR_SETTLE=1,AIR_PHOTO=.35;
+{const g=(k,lo,hi)=>{const v=qs.get(k);return v!=null&&v!==''&&isFinite(+v)?Math.max(lo,Math.min(hi,+v)):null;};
+  const hm=/air-?(\d)/.exec(location.hash||'');let v=g('air',0,3);if(v==null&&hm)v=+hm[1];if(v!=null)AIR=Math.round(v);
+  AIR_AMT=g('airamt',0,3)??AIR_AMT;AIR_LINES=g('lines',0,4)??AIR_LINES;AIR_DENSITY=g('density',.4,1.6)??AIR_DENSITY;AIR_SPEED=g('airspeed',.3,3)??AIR_SPEED;AIR_MEANDER=g('meander',0,3)??AIR_MEANDER;AIR_SETTLE=g('settle',0,3)??AIR_SETTLE;AIR_PHOTO=g('photo',0,1)??AIR_PHOTO;}
+/* SAIL FORCE (Diego 2026-11-22: "the sail looks loose ... make sure the sail conveys force. so should switch really fast and
+   glow towards the front of the yacht, also there should be a sail specific airflow feedback"). Knobs [URL name]:
+   SAIL_SNAP [snap]     1 = sheet / boom snap across + sheet held in on a glide (maneuver.js P.snap), 0 = the old easing
+   SAIL_GLOW [sailglow] forward glow off the loaded sail, 0 = none, 1 = default, 2 = twice
+   SAIL_FLOW [sailflow] the sail's own airflow lines (luff to leech, lee side faster; blue + torn off when luffing), 0 = none */
+let SAIL_SNAP=1,SAIL_GLOW=1,SAIL_FLOW=1;
+{const g=(k,lo,hi)=>{const v=qs.get(k);return v!=null&&v!==''&&isFinite(+v)?Math.max(lo,Math.min(hi,+v)):null;};
+  SAIL_SNAP=g('snap',0,1)??SAIL_SNAP;SAIL_GLOW=g('sailglow',0,3)??SAIL_GLOW;SAIL_FLOW=g('sailflow',0,3)??SAIL_FLOW;}
+// ?knobs = a small live panel (hidden on the public page): drag, read the values, put them in the constants above
+if(qs.has('knobs')){const d=document.createElement('div');d.className='knobs';
+  d.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;font:13px/1.2 system-ui,sans-serif;display:grid;gap:6px';
+  const rows=[['Air speed','airspeed',.3,3,.05,()=>AIR_SPEED,v=>AIR_SPEED=v],['Sail glow','sailglow',0,3,.05,()=>SAIL_GLOW,v=>SAIL_GLOW=v],
+    ['Sail airflow','sailflow',0,3,.05,()=>SAIL_FLOW,v=>SAIL_FLOW=v],['Sail snap','snap',0,1,1,()=>SAIL_SNAP,v=>{SAIL_SNAP=v;if(MV)MV.P.snap=v;}]];
+  for(const[lab,key,lo,hi,st,get,set]of rows){const l=document.createElement('label');l.style.cssText='display:flex;gap:8px;align-items:center;justify-content:space-between';
+    l.innerHTML=`${lab} <span><input type="range" min="${lo}" max="${hi}" step="${st}" style="vertical-align:middle"> <output style="display:inline-block;width:2.6em"></output></span>`;
+    const r=l.querySelector('input'),o=l.querySelector('output');r.value=get();o.textContent=(+get()).toFixed(2);
+    r.addEventListener('input',()=>{set(+r.value);o.textContent=(+r.value).toFixed(2);
+      try{const u=new URL(location.href);u.searchParams.set(key,r.value);history.replaceState(null,'',u)}catch(_){}});
+    d.appendChild(l);}
+  document.body.appendChild(d);}
+// per variant: so = sheet opacity per puff at rest density, maxa = cap, gain = wake gain (opacity above the veil x gain),
+// lines = stream line alpha, every = every Nth chain drawn, wake = wake turbulence share, twirl = eddies rolling off the
+// bodies, cell = sheet grid (px at 1080 high), col = clean / mid / warm sheet colours (warm = churned air)
+const AV={
+  1:{so:.10,maxa:.5,gain:3,lines:.075,every:2,wake:1,twirl:0,cell:14,blur:3,floor:.7,col:[[250,246,236],[242,232,212],[234,214,182]],comp:0},
+  2:{so:.36,maxa:.62,gain:2.2,lines:0,every:2,wake:1.9,twirl:1,cell:12,blur:5,floor:0,free:.18,col:[[248,243,232],[236,222,198],[222,196,160]],comp:0},
+  3:{so:.1,maxa:.3,gain:2,lines:.16,every:1,wake:1.5,twirl:0,cell:16,blur:4,floor:0,free:.3,jit:.35,meander:1.6,col:[[250,246,236],[242,232,212],[234,214,182]],comp:1}};
+const AVc=AV[AIR]||AV[1];
+const SNM=[[.031,.019,1.3,0,.5],[-.022,.041,1.9,2.1,.42],[.058,-.037,2.6,4.2,.32],[-.069,-.061,3.3,1.1,.26]]
+  .map(m=>{const k0=m[0]*1.2,k1=m[1]*1.2;return[k0,k1,m[2],m[3],m[4],1/Math.hypot(k0,k1)];}); // the menu's four travelling curl-noise modes
+const AF={G:10,gw:0,gh:0,m:null,f:null,vx:null,vy:null,A:null,ax:null,ay:null,wk:null,src:[],noz:null,vort:[],drift:0,acc:0,U:120,K:1,NS:29,PS:22,EO:140,rakeY:-140,cv:null,ctx:null,img:null,FA:null,FW:null,FC:null,FB:null,tmp:null,ms:0};
+const AF_YW=.6; // churn in the yacht's wake (0 = the lines pass it undisturbed)
+const AF_CALM=.012; // turbulence of the free stream (the menu's .03 mottled the page's slower, longer streams into blotches)
+const sm01=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+function afBox(a,R,passes,gw,gh){const b=new Float32Array(a.length);
+  for(let p=0;p<passes;p++){
+    for(let y=0;y<gh;y++){const r=y*gw;let s=0;for(let x=-R;x<=R;x++)s+=a[r+Math.min(gw-1,Math.max(0,x))];
+      for(let x=0;x<gw;x++){b[r+x]=s/(2*R+1);s+=a[r+Math.min(gw-1,x+R+1)]-a[r+Math.max(0,x-R)];}}
+    for(let x=0;x<gw;x++){let s=0;for(let y=-R;y<=R;y++)s+=b[Math.min(gh-1,Math.max(0,y))*gw+x];
+      for(let y=0;y<gh;y++){a[y*gw+x]=s/(2*R+1);s+=b[Math.min(gh-1,y+R+1)*gw+x]-b[Math.max(0,y-R)*gw+x];}}}
+  return a;}
+function afS(a,x,y){const G=AF.G,gw=AF.gw,gh=AF.gh;let gx=x/G+1,gy=y/G+1;gx=gx<0?0:gx>gw-1.001?gw-1.001:gx;gy=gy<0?0:gy>gh-1.001?gh-1.001:gy;
+  const ix=gx|0,iy=gy|0,fx=gx-ix,fy=gy-iy,i=iy*gw+ix;return(a[i]*(1-fx)+a[i+1]*fx)*(1-fy)+(a[i+gw]*(1-fx)+a[i+gw+1]*fx)*fy;}
+const AFC=9,AFs=new Float32Array(AFC); // interleaved field channels: vx vy f A ax ay wk m psi (one index per sample)
+function afAll(x,y){const G=AF.G,gw=AF.gw,gh=AF.gh,F=AF.F;let gx=x/G+1,gy=y/G+1;gx=gx<0?0:gx>gw-1.001?gw-1.001:gx;gy=gy<0?0:gy>gh-1.001?gh-1.001:gy;
+  const ix=gx|0,iy=gy|0,fx=gx-ix,fy=gy-iy,i=(iy*gw+ix)*AFC,j=i+AFC,k=i+gw*AFC,l=k+AFC,w0=(1-fx)*(1-fy),w1=fx*(1-fy),w2=(1-fx)*fy,w3=fx*fy;
+  for(let c=0;c<AFC;c++)AFs[c]=F[i+c]*w0+F[j+c]*w1+F[k+c]*w2+F[l+c]*w3;return AFs;}
+// the streaklines' own field: psi = -(X - sol f (X - xc)) round the bodies (f = 1 on / near a body, xc = the body's own
+// centre column), velocity = (dpsi/dy, -dpsi/dx): air parts round the logo letters, text blocks and buttons, speeds up
+// round their sides and closes in behind; A = where the wakes churn (the mask's wake grid, outside the bodies)
+function afBuild(){
+  const G=AF.G=narrow?8:10,gw=AF.gw=Math.ceil(W/G)+3,gh=AF.gh=Math.ceil(H/G)+3,N=gw*gh;
+  if(!AF.m||AF.m.length!==N)for(const k of['m','f','vx','vy','A','ax','ay','wk'])AF[k]=new Float32Array(N);
+  const m=AF.m,wk=AF.wk,f=AF.f,mx=new Float32Array(N);
+  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const i=y*gw+x,X=(x-1)*G,Y=(y-1)*G,s=mask.sample(X,Y);
+    m[i]=Math.max(0,Math.min(1,.5-s.d/16));wk[i]=s.wk;mx[i]=m[i]*X;}
+  const R1=narrow?5:5,bm=afBox(Float32Array.from(m),R1,2,gw,gh);
+  for(let i=0;i<N;i++)f[i]=sm01(Math.max(m[i]/.5,bm[i]/.42));
+  const RC=narrow?16:15,wm=afBox(Float32Array.from(m),RC,3,gw,gh),wx=afBox(mx,RC,3,gw,gh),psi=AF.psi=new Float32Array(N),sol=.78;
+  for(let i=0;i<N;i++){const X=((i%gw)-1)*G,xc=wm[i]>1e-5?wx[i]/wm[i]:X;psi[i]=-(X-sol*f[i]*(X-xc));}
+  const A=AF.A;for(let i=0;i<N;i++)A[i]=(1-f[i])*Math.min(1,1.1*wk[i]);
+  const src=AF.src=[];
+  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const i=y*gw+x,xl=y*gw+Math.max(0,x-1),xr=y*gw+Math.min(gw-1,x+1),yu=Math.max(0,y-1)*gw+x,yd=Math.min(gh-1,y+1)*gw+x;
+    const dx=(Math.min(gw-1,x+1)-Math.max(0,x-1))*G||1,dy=(Math.min(gh-1,y+1)-Math.max(0,y-1))*G||1;
+    AF.vx[i]=(psi[yd]-psi[yu])/dy;AF.vy[i]=-(psi[xr]-psi[xl])/dx;AF.ax[i]=(A[xr]-A[xl])/dx;AF.ay[i]=(A[yd]-A[yu])/dy;
+    if(AVc.twirl&&m[i]>.5&&y+2<gh&&m[(y+2)*gw+x]<.12&&(m[xl]<.2||m[xr]<.2))src.push((x-1)*G,(y+1)*G,m[xl]<.2?1:-1);} // trailing corners: where eddies roll off
+  const F=AF.F&&AF.F.length===N*AFC?AF.F:(AF.F=new Float32Array(N*AFC));
+  for(let i=0;i<N;i++){const o=i*AFC;F[o]=AF.vx[i];F[o+1]=AF.vy[i];F[o+2]=f[i];F[o+3]=A[i];F[o+4]=AF.ax[i];F[o+5]=AF.ay[i];F[o+6]=wk[i];F[o+7]=m[i];F[o+8]=psi[i];}
+}
+function afVel(p,out){ // velocity of a puff + its turbulence, the yacht's own effects included (marks p.cw / p.cb)
+  const x=p.x,y=p.y,U=AF.U,S0=afAll(x,y),f=S0[2],wk=S0[6];
+  let vx=U*S0[0],vy=U*S0[1];
+  const tk=TURB*AVc.wake*(narrow?.55:1),A=S0[3],T=(AF_CALM*(1-f)*Math.min(1,TURB)+A*tk),Tx=S0[4]*tk,Ty=S0[5]*tk,Yd=y-AF.drift,Q=U*1.15;
+  if(T>.006||Tx>.0002||Tx<-.0002||Ty>.0002||Ty<-.0002){let n=0,nx=0,ny=0; // calm air skips the noise (phones)
+    for(const md of SNM){const ph=(md[0]*x+md[1]*Yd)*AF.iK+md[2]*t+md[3],s=Math.sin(ph),c=Math.cos(ph),a=md[4]*md[5];n+=a*s;nx+=a*md[0]*AF.iK*c;ny+=a*md[1]*AF.iK*c;}
+    vx+=Q*(Ty*n+T*ny);vy-=Q*(Tx*n+T*nx);}
+  {const wx=x-Y.sx,wy=y-Y.sy,kk=Y.k;if(wy>0&&wy<170*kk){const half=(14+wy*.3)*kk;if(wx>-half&&wx<half){ // the yacht's own wake: the air behind it churns
+      const wt=AF_YW*(1-wy/(170*kk))*(1-Math.abs(wx)/half)*(.55+.45*(1-Y.trim));if(wt>.01){let n2=0,n3=0;for(const md of SNM){const ph=(md[0]*x+md[1]*(y-AF.drift))*AF.iK*1.6+md[2]*t*1.4+md[3];n2+=md[4]*Math.cos(ph);n3+=md[4]*Math.sin(ph*1.3);}vx+=U*wt*n2*.9;vy+=U*wt*n3*.35;p.s=Math.max(p.s,wt*.8);}}}}
+  let tw=0;
+  for(const v of AF.vort){const dx=x-v.x,dy=y-v.y,d2=dx*dx+dy*dy,r2=v.r*v.r;if(d2>9*r2)continue;
+    const g=v.s*v.g*U*2.2*.6*TURB*(1-f)*Math.exp(-d2/r2)/v.r;vx+=-dy*g;vy+=dx*g;tw+=Math.abs(g)*Math.sqrt(d2);}
+  if(ptr){const dx=x-ptr.x,dy=y-ptr.y,d=Math.hypot(dx,dy),R2=42;if(d<R2*2){const nx=dx/(d||1),ny=dy/(d||1),w=1-Math.max(0,d-R2)/R2,dn=vx*nx+vy*ny;
+      if(dn<0){vx-=nx*dn*w;vy-=ny*dn*w;}if(d<R2){vx+=nx*U*.4;vy+=ny*U*.4;}}}
+  const rx=x-Y.sx,ry=y-Y.sy,k=Y.k,sc=U/(ws*60); // the yacht: the same rules as the particle air (circulation, sail, hull), in px/s
+  if(rx*rx+ry*ry<(220*k)**2){
+    const qx=x-Y.cx,qy=y-Y.cy,q2=qx*qx+qy*qy,q=Math.sqrt(q2);
+    if(Y.G&&q<170*k){const g=Y.G*60*sc/(q2+260*k*k)*(1-q/(170*k));vx+=-qy*g;vy+=qx*g;}
+    const[ds,snx,sny]=sailDist(x,y);
+    const S=16*k;if(ds<S&&Y.trim>.15){const w=(1-ds/S)*Math.min(1,Y.trim*1.6),dn=vx*snx+vy*sny;if(dn<0){vx-=snx*dn*w;vy-=sny*dn*w;}}
+    const Tn=40*k;if(ds<Tn){const w=1-ds/Tn;p.cw=Math.max(p.cw,w*Y.trim);p.cb=Math.max(p.cb,w*(1-Y.trim));}
+    if(Y.trim<.7&&ds<70*k&&ry>0){const w=(1-ds/(70*k))*(1-Y.trim);vx+=Math.sin(t*13+y*.2+x*.07)*w*.6*U*.5;}
+    const hd=Math.hypot(rx,ry),HR=Y.hull*k;if(hd<HR*2){const nx=rx/(hd||1),ny=ry/(hd||1),w=1-Math.max(0,hd-HR)/HR,dn=vx*nx+vy*ny;if(dn<0){vx-=nx*dn*w;vy-=ny*dn*w;}}
+  }
+  out[4]=A;out[5]=S0[8];out[6]=S0[1];out[7]=f;out[2]=S0[7];out[0]=vx;out[1]=vy;out[3]=Math.min(1,.03+1.1*wk*(1-f)*Math.min(2,tk)+1.5*tw/Math.max(U,1));
+}
+function afScale(){AF.K=Math.max(.62,Math.min(1.3,H/1080));AF.iK=(narrow?1.7:1)/AF.K;AF.NS=29*AF.K*(narrow?1.15:1)/AIR_DENSITY;AF.PS=22*AF.K;AF.EO=140*AF.K;AF.rakeY=-AF.EO;}
+function afSpeed(){AF.U=ws*60*gust()*.85*AIR_SPEED;}
+function afTrace(n){ // a chain in steady air = the streamline from its nozzle (the menu's air already spread)
+  const v=[0,0,0,0,0,0,0,0],PS=AF.PS,ps=[],q={x:n.x0,y:AF.rakeY+AF.acc,cw:0,cb:0,s:0};let k=0;
+  while(q.y<H+AF.EO+40&&k++<600){ps.push({x:q.x,y:q.y,s:0,i:0,h:0,sa:-1,cw:0,cb:0,mo:0,aA:0,aW:0,aN:0,aK:0,aR:0,aRK:0,T:0,B:0,fr:0});afVel(q,v);q.x+=v[0]*PS/AF.U;q.y+=Math.max(v[1]*PS/AF.U,.15*PS);}
+  ps.reverse();for(let j=0;j<ps.length;j++)ps[j].i=j-(ps.length-1);n.ps=ps;n.n=1;}
+function afInit(){afScale();afSpeed();AF.acc=0;AF.vort.length=0;AF.noz=[];
+  if(!AF.gw)afBuild();
+  let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
+  for(let x=-2*AF.NS;x<=W+2*AF.NS;x+=AF.NS){const n={x0:x+(AVc.jit?(rnd()-.5)*2*AVc.jit*AF.NS:0),ps:[],n:1,la:AVc.jit?.45+rnd()*1.1:1};afTrace(n);AF.noz.push(n);}
+  for(const n of AF.noz)n.ps.forEach((p,j)=>p.i=j-(n.ps.length-1)); }
+function afStep(dt,d){
+  if(!AIR)return;const t0=performance.now();afScale();afSpeed();const U=AF.U,PS=AF.PS,EO=AF.EO,rakeY=AF.rakeY,v=[0,0,0,0,0,0,0,0];
+  AF.drift+=U*.75*dt;
+  if(!AF.noz||Math.abs(d)>H*.9||AF.noz.length&&Math.abs(AF.noz[AF.noz.length-1].x0-(W+2*AF.NS))>AF.NS*1.5){afInit();AF.ms=performance.now()-t0;return;}
+  if(d){for(const n of AF.noz)for(const p of n.ps)p.y+=d;for(const q of AF.vort)q.y+=d;}
+  // eddies rolling off the bodies' trailing corners (Smoke): soft point vortices, growing and fading as the wind takes them
+  if(AVc.twirl&&AF.src.length&&TURB>0){AF.vacc=(AF.vacc||0)+dt*22*AVc.twirl;
+    while(AF.vacc>1){AF.vacc--;if(AF.vort.length>48)break;const j=(Math.random()*AF.src.length/3|0)*3;
+      AF.vort.push({x:AF.src[j]+(Math.random()-.5)*8,y:AF.src[j+1]+4,s:AF.src[j+2]*(Math.random()<.2?-1:1),r:12+Math.random()*10,g:0,age:0,max:1.6+Math.random()*1.8});}
+    for(const q of AF.vort){q.age+=dt;const a=q.age/q.max;q.g=AVc.twirl*Math.min(1,q.age*4)*(1-a);q.y+=U*.5*dt;q.x+=q.s*U*.05*dt*Math.sin(q.age*3);q.r+=20*dt;}
+    AF.vort=AF.vort.filter(q=>q.age<q.max&&q.y<H+80);}else AF.vort.length=0;
+  AF.acc+=U*dt;let kN=Math.floor(AF.acc/PS);AF.acc-=kN*PS;kN=Math.min(kN,40);
+  const cap=Math.ceil((H+2*EO+80)/PS)*4+40,rk=AIR_SETTLE>0?(1-Math.exp(-dt/(narrow?.45:.8)))*AIR_SETTLE:0;
+  for(const n of AF.noz){const ps=n.ps;
+    for(let j=0;j<kN;j++)ps.push({x:n.x0,y:rakeY+AF.acc+(kN-1-j)*PS,s:0,i:n.n++,h:0,sa:-1,cw:0,cb:0,mo:0,aA:0,aW:0,aN:0,aK:0,aR:0,aRK:0,T:0,B:0,fr:0});
+    // scrolled up: the page (and its air) moved down, fresh air from the rake fills the top
+    let g=0;while(ps.length&&ps[ps.length-1].y-rakeY>1.5*PS&&g++<80)ps.push({x:n.x0,y:ps[ps.length-1].y-PS,s:0,i:n.n++,h:0,sa:-1,cw:0,cb:0,mo:0,aA:0,aW:0,aN:0,aK:0,aR:0,aRK:0,T:0,B:0,fr:0});
+    // scrolled down: chains pushed above the rake lose their new end
+    while(ps.length&&ps[ps.length-1].y<rakeY-2*PS)ps.pop();
+    if(!ps.length){afTrace(n);continue;}
+    for(const p of ps){afVel(p,v);p.x+=v[0]*dt;p.y+=v[1]*dt;
+      const yd=Math.hypot(p.x-Y.sx,p.y-Y.sy)/Y.k,yf=sm01((yd-22)/50); // the sail's own air is left alone (wider: the hull left a dark void trailing down the page)
+      if(rk>0){const kk=rk*(1-sm01(v[4]/.25))*yf;if(kk>.0005){const e=v[5]+n.x0;p.x+=e/Math.max(.3,v[6])*kk;}}
+      p.mo=AIR_MEANDER?(1-v[7])*yf*AIR_MEANDER*(AVc.meander||1)*26*AF.K*Math.sin(.0088*AF.iK*(p.y-AF.drift*.9)+Math.sin(p.x*.0021*AF.iK+t*.06)*1.6+t*.21):0;p.s=Math.max(0,Math.min(1,p.s+dt*(v[3]*1.5-(v[3]<.1?.15:.04))));p.h=v[2]>.5?1:0;p.cw*=.965;p.cb*=.955;}
+    let dr=0;while(dr<ps.length&&(ps[dr].y>H+EO+60||ps[dr].x<-4*AF.NS-60||ps[dr].x>W+4*AF.NS+60))dr++;dr=Math.max(dr,ps.length-cap);if(dr>0)ps.splice(0,dr);
+    // scrolled down: the chain's old end rose into view; trace it on downstream so the air still reaches the bottom
+    let e=0;while(ps.length&&ps[0].y<H+EO-1.5*PS&&e++<120){const a=ps[0];afVel(a,v);
+      ps.unshift({x:a.x+v[0]*PS/U,y:a.y+Math.max(.15*PS,v[1]*PS/U),s:a.s,i:a.i-1,h:0,sa:a.sa,cw:0,cb:0,mo:0,aA:0,aW:0,aN:0,aK:0,aR:0,aRK:0,T:0,B:0,fr:0});}
+  }
+  AF.ms=performance.now()-t0;
+}
+// the S376 smooth sheet: quads between neighbouring chains -> opacity by compression -> splat on a fixed grid -> blur
+const BANDS=[...document.querySelectorAll('.band img')];let PH=[];
+function afPhotos(){PH.length=0;const sv=1-(dimSky.o||0)/.94;PH.sky=sv*(1-AIR_PHOTO); // the background shot shows at the start / finish
+  for(const b of BANDS){const r=b.getBoundingClientRect();if(r.bottom<0||r.top>H||r.width<2)continue;PH.push(r.left,r.top,r.right,r.bottom);}}
+function afPhoto(x,y){let c=PH.sky||0;if(!PH.length)return 1-c;for(let i=0;i<PH.length;i+=4){const l=PH[i],tp=PH[i+1],rr=PH[i+2],bt=PH[i+3],hh=bt-tp;
+    const k=sm01((y-tp)/(.16*hh))*sm01((bt-y)/(.22*hh))*(rr-l>W*.9?1:sm01((x-l)/40)*sm01((rr-x)/40));if(k>0)c=Math.max(c,k*(1-AIR_PHOTO));}return 1-c;}
+function afSheet(){afPhotos();
+  const noz=AF.noz;if(!noz)return null;const V=AVc,K=AF.K,NS=AF.NS,PS=AF.PS,A0=NS*PS,EO=AF.EO,span2=(NS*3.1)**2,P=AIR_AMT,
+    SO=V.so,MAXA=V.maxa,FOLD=.15,MINQ=.05,MAXC=2.4,NZ=noz.length,gb=1+.5*Math.max(0,gust()-1),rakeY=AF.rakeY;
+  for(const n of noz)for(const p of n.ps){p.aA=0;p.aW=0;p.aN=0;p.aK=0;p.aR=0;p.aRK=0;}
+  for(let j=0;j+1<NZ;j++){const A=noz[j].ps,B=noz[j+1].ps;if(A.length<2||B.length<2)continue;const off=A[0].i-B[0].i;
+    for(let k=0;k+1<A.length;k++){const kb=k+off;if(kb<0||kb+1>=B.length)continue;
+      const p0=A[k],p1=A[k+1],q0=B[kb],q1=B[kb+1];let al=0,wm=0,ar=-1,keep=0;
+      if(!(p0.h||p1.h||q0.h||q1.h)){
+        const arS=((p0.x*p1.y-p1.x*p0.y)+(p1.x*q1.y-q1.x*p1.y)+(q1.x*q0.y-q0.x*q1.y)+(q0.x*p0.y-p0.x*q0.y))*.5,ar0=Math.abs(arS),sx=p0.x-q0.x,sy=p0.y-q0.y;ar=ar0;
+        if(arS>=0&&sx*sx+sy*sy<=span2&&ar0<=A0*5&&ar0>=A0*MINQ){const my=(p0.y+q1.y)*.5,fade=sm01((my-rakeY-15*K)/(90*K))*sm01((H+EO+20*K-my)/(150*K));
+          if(fade>=.02){const s2=(p0.s+q0.s)*.5,dens=Math.max(.35,Math.min(MAXC,A0/Math.max(ar0,1))),st=1-sm01((ar0-A0*3)/(A0*2));
+            al=Math.min(MAXA,st*P*fade*SO*dens*(1-.45*s2)*(1+.05*Math.sin(p0.i*.11+j*.35))*gb);wm=s2;keep=1;}}}
+      const ak=keep?ar:0; // no per-quad array (garbage every frame on phones)
+      p0.aA+=al;p0.aW+=wm;p0.aN++;p0.aK+=keep;p0.aRK+=ak;p1.aA+=al;p1.aW+=wm;p1.aN++;p1.aK+=keep;p1.aRK+=ak;
+      q0.aA+=al;q0.aW+=wm;q0.aN++;q0.aK+=keep;q0.aRK+=ak;q1.aA+=al;q1.aW+=wm;q1.aN++;q1.aK+=keep;q1.aRK+=ak;}}
+  for(const n of noz)for(const p of n.ps){const fr=p.aN?p.aK/p.aN:0,qT=p.aK?p.aA/p.aK:0;p.T=(fr*qT+(1-fr)*SO*P*(1-.45*p.s)*gb)*(V.free!=null?V.free+(1-V.free)*sm01(p.s/.35):1);p.fr=fr;}
+  for(let j=0;j<NZ;j++){const ps=noz[j].ps;if(!ps.length)continue; // Blur .6: one pass along / across the chains
+    const up=j>0&&noz[j-1].ps.length?noz[j-1].ps:null,dn=j+1<NZ&&noz[j+1].ps.length?noz[j+1].ps:null,ou=up?ps[0].i-up[0].i:0,od=dn?ps[0].i-dn[0].i:0;
+    for(let k=0;k<ps.length;k++){let s=0,c=0;if(k>0){s+=ps[k-1].T;c++;}if(k+1<ps.length){s+=ps[k+1].T;c++;}
+      if(up&&up[k+ou]){s+=up[k+ou].T;c++;}if(dn&&dn[k+od]){s+=dn[k+od].T;c++;}ps[k].B=c?ps[k].T+(s/c-ps[k].T)*.48:ps[k].T;}}
+  const G=Math.max(V.cell*Math.max(.75,K),NS/2.1),X0=-G,Y0=-G,NX=Math.ceil((W+2*G)/G)+1,NY=Math.ceil((H+2*G)/G)+1,NG=NX*NY;
+  if(!AF.FA||AF.FA.length!==NG){for(const k of['FA','FW','FC','FB','tmp'])AF[k]=new Float32Array(NG);}
+  const FA=AF.FA.fill(0),FW=AF.FW.fill(0),FC=AF.FC.fill(0),FB=AF.FB.fill(0),inv=1/(G*G),easeK=1-Math.exp(-(1/60)/.12);let any=false;
+  for(const n of noz)for(const p of n.ps){const tg=p.B;p.sa=p.sa<0?tg:p.sa+(tg-p.sa)*easeK;if(p.h||p.sa<=.0005)continue;
+    const M=p.sa*(p.fr*(p.aK?Math.max(A0*.25,Math.min(A0*2.5,p.aRK/p.aK)):A0)+(1-p.fr)*A0)*inv,gx=(p.x+(p.mo||0)-X0)/G,gy=(p.y-Y0)/G,ix=Math.floor(gx),iy=Math.floor(gy);
+    if(ix<0||iy<0||ix+1>=NX||iy+1>=NY)continue;
+    const fx=gx-ix,fy=gy-iy,b=iy*NX+ix,w=p.fr<.5?p.s:p.aN?p.aW/p.aN:0,w00=(1-fx)*(1-fy)*M,w10=fx*(1-fy)*M,w01=(1-fx)*fy*M,w11=fx*fy*M;
+    FA[b]+=w00;FA[b+1]+=w10;FA[b+NX]+=w01;FA[b+NX+1]+=w11;FW[b]+=w00*w;FW[b+1]+=w10*w;FW[b+NX]+=w01*w;FW[b+NX+1]+=w11*w;
+    if(p.cw>.01||p.cb>.01){const cw=p.cw,cb=p.cb;FC[b]+=w00*cw;FC[b+1]+=w10*cw;FC[b+NX]+=w01*cw;FC[b+NX+1]+=w11*cw;FB[b]+=w00*cb;FB[b+1]+=w10*cb;FB[b+NX]+=w01*cb;FB[b+NX+1]+=w11*cb;}
+    any=true;}
+  if(!any)return null;
+  const tmp=AF.tmp,blur=F=>{for(let y=0;y<NY;y++){const r=y*NX;tmp[r]=(F[r]*3+F[r+1])*.25;for(let x=1;x+1<NX;x++)tmp[r+x]=(F[r+x-1]+2*F[r+x]+F[r+x+1])*.25;tmp[r+NX-1]=(F[r+NX-2]+F[r+NX-1]*3)*.25;}
+    for(let y=0;y<NY;y++){const u=Math.max(y-1,0)*NX,m=y*NX,d=Math.min(y+1,NY-1)*NX;for(let x=0;x<NX;x++)F[m+x]=(tmp[u+x]+2*tmp[m+x]+tmp[d+x])*.25;}};
+  let tint=false;for(let i=0;i<NG;i++)if(FC[i]||FB[i]){tint=true;break;}
+  for(let i=0;i<V.blur+(narrow?2:0);i++){blur(FA);blur(FW);if(tint){blur(FC);blur(FB);}}
+  if(!AF.cv){AF.cv=document.createElement('canvas');}const cvs=AF.cv;if(cvs.width!==NX||cvs.height!==NY){cvs.width=NX;cvs.height=NY;AF.img=null;}
+  const g=cvs.getContext('2d'),id=AF.img||(AF.img=g.createImageData(NX,NY)),dd=id.data,veil=SO*P*.8,flo=(narrow?Math.min(.9,V.floor*1.25):V.floor)*SO*P,CL=V.col[0],MD=V.col[1],WA=V.col[2],gainK=(V.gain-1)*(narrow?.55:1),
+    yk=Y.k,hx=Y.sx,hy=Y.sy,BL=[150,182,236];
+  for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const i=y*NX+x,X=X0+x*G,Yy=Y0+y*G,kf=(1-.8*sm01(afS(AF.f,X,Yy)/.9))*(1-sm01((afS(AF.m,X,Yy)-.08)/.4))*afPhoto(X,Yy);
+    const near=sm01((Math.hypot(X-hx,Yy-hy)-10*yk)/(34*yk)),cal=.5+.5*near; // the hull sits in thinner air (a full hole read as a dark blot in the veil)
+    const a0=Math.max(FA[i],flo),A1=Math.min((a0+gainK*Math.max(a0-veil,0))*kf,MAXA),w=FW[i]/Math.max(a0,1e-5),cw=Math.min(1,FC[i]/Math.max(a0,1e-5)*1.6),cb=Math.min(1,FB[i]/Math.max(a0,1e-5)*1.4);
+    let r,gg,bb;if(w<.4){const u=w/.4;r=CL[0]+(MD[0]-CL[0])*u;gg=CL[1]+(MD[1]-CL[1])*u;bb=CL[2]+(MD[2]-CL[2])*u;}else{const u=Math.min(1,(w-.4)/.4);r=MD[0]+(WA[0]-MD[0])*u;gg=MD[1]+(WA[1]-MD[1])*u;bb=MD[2]+(WA[2]-MD[2])*u;}
+    r+=(255-r)*cw;gg+=(255-gg)*cw;bb+=(255-bb)*cw;r+=(BL[0]-r)*cb;gg+=(BL[1]-gg)*cb;bb+=(BL[2]-bb)*cb;
+    const al=Math.min(.7,A1*(1+.3*cw+.25*cb)*cal);
+    dd[i*4]=r;dd[i*4+1]=gg;dd[i*4+2]=bb;dd[i*4+3]=al*255;}
+  g.putImageData(id,0,0);return{X0,Y0,G,NX,NY};
+}
+function afSailLines(){ // every chain that passed the sail carries its colour a while: white = trimmed, blue = luffing
+  if(AIR_AMT<=0)return;const PW=[new Path2D(),new Path2D(),new Path2D()],PB=[new Path2D(),new Path2D(),new Path2D()];let any=false;
+  for(const n of AF.noz){const ps=n.ps;let lw=-1,lb=-1;
+    for(let k=1;k<ps.length;k++){const a=ps[k-1],p=ps[k],w=Math.min(a.cw,p.cw),b=Math.min(a.cb,p.cb);
+      const iw=w>.06?Math.min(2,(w*3)|0):-1,ib=b>.06&&b>w?Math.min(2,(b*3)|0):-1;
+      if(iw>=0&&ib<0){if(iw!==lw)PW[iw].moveTo(a.x+(a.mo||0),a.y);PW[iw].lineTo(p.x+(p.mo||0),p.y);any=true;}lw=ib<0?iw:-1;
+      if(ib>=0){if(ib!==lb)PB[ib].moveTo(a.x+(a.mo||0),a.y);PB[ib].lineTo(p.x+(p.mo||0),p.y);any=true;}lb=ib;}}
+  if(!any)return;cx.lineCap='round';cx.lineJoin='round';
+  for(let i=0;i<3;i++){const al=(.18+.22*i)*Math.min(1,AIR_AMT);cx.lineWidth=1+.45*i;cx.strokeStyle=`rgba(255,255,255,${al.toFixed(3)})`;cx.stroke(PW[i]);
+    cx.strokeStyle=`rgba(150,182,236,${(al*1.1).toFixed(3)})`;cx.stroke(PB[i]);}
+}
+function afDraw(){
+  if(!AIR||!AF.noz||AIR_AMT<=0)return;const t1=performance.now(),f=afSheet(),V=AVc;AF.sheetMs=performance.now()-t1;
+  if(f){cx.save();cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='low';cx.drawImage(AF.cv,f.X0-f.G/2,f.Y0-f.G/2,f.NX*f.G,f.NY*f.G);cx.restore();}
+  afSailLines();
+  const la=V.lines*AIR_LINES*AIR_AMT;if(la<=.002)return;
+  const J2=(60*AF.K)**2,hx=Y.sx,hy=Y.sy,HR2=(16*Y.k)**2,SO=V.so*AIR_AMT;
+  cx.lineWidth=V.comp?.9:.85;cx.lineJoin='round';cx.lineCap='butt';
+  const NB=4,paths=[];for(let b=0;b<NB;b++)paths.push(new Path2D());const pen=new Uint8Array(NB);
+  for(let j=0;j<AF.noz.length;j+=V.every){const ps=AF.noz[j].ps,ql=AF.noz[j].la;pen.fill(0);let lb=-1;
+    for(let k=1;k<ps.length;k++){const a=ps[k-1],p=ps[k];
+      if(p.h||a.h||(p.x-a.x)**2+(p.y-a.y)**2>J2||(p.x-hx)**2+(p.y-hy)**2<HR2){lb=-1;continue;}
+      // Rake: a chain is brighter where it bunches (its sheet share above the rest level) and in churned air a little dimmer
+      // brighter where the chain bunches (Rake), thinner over the pictures (all)
+      const L=(V.comp?p.sa/Math.max(SO,1e-4)*(V.free!=null?1/(V.free+(1-V.free)*sm01(p.s/.35)):1)*ql*.8:1)*Math.sqrt(afPhoto(p.x,p.y)),b=Math.max(0,Math.min(3,Math.floor(L*2.5))),P2=paths[b];
+      const ax=a.x+(a.mo||0),px=p.x+(p.mo||0),mx=(ax+px)*.5,my=(a.y+p.y)*.5;
+      if(b!==lb){P2.moveTo(mx,my);}else P2.quadraticCurveTo(ax,a.y,mx,my);lb=b;}}
+  const LA=[.45,.75,1,1.45];
+  for(let b=0;b<NB;b++){cx.strokeStyle=`rgba(255,250,240,${Math.min(1,la*LA[b]).toFixed(3)})`;cx.stroke(paths[b]);}
+}
+
 function dimSky(){ // the photo shows behind the start (logo) and the finish, night in between
   const vis=sel=>{const r=document.querySelector(sel).getBoundingClientRect();return Math.max(0,Math.min(1,(Math.min(H,r.bottom)-Math.max(0,r.top))/(H*.85)));};
   const v=Math.max(vis('[data-wp=start]'),vis('[data-wp=finish]')*.75),o=(1-smooth(.15,.9,v))*.94;
@@ -447,9 +712,9 @@ function step(dt){
     else for(const p of P){p.y+=d;const tr=p.tr;for(let i=1;i<tr.length;i+=STRIDE)tr[i]+=d;}
     if(Math.abs(d)>.3){lastScrollT=t;scrollDir=d>0?-1:1;}}
   vScroll+=(Math.abs(d)/Math.max(dt,1e-3)-vScroll)*Math.min(1,dt*6);
-  if(maskDirty||frame%24===0){mask.rebuild(W,H,obEls);maskDirty=false;}
+  if(maskDirty||frame%24===0){mask.rebuild(W,H,obEls);maskDirty=false;if(AIR)afBuild();}
   ws=(1.9+prog*1.3);
-  updateYacht(dt);tracks(dt);locA+=((Y.trim>.35?1:0)-locA)*Math.min(1,dt*(Y.trim>.35?2:4));
+  updateYacht(dt);afStep(dt,d);tracks(dt);locA+=((Y.trim>.35?1:0)-locA)*Math.min(1,dt*(Y.trim>.35?2:4));
   for(const p of P){const[vx,vy,md]=field(p);const f=dt*60;p.x+=vx*f;p.y+=vy*f;p.life++;p.slow=(vy<ws*.35)?(p.slow||0)+1:0;p.cw*=.984;p.cb*=.983;
     p.tr.push(p.x,p.y,p.cw,p.cb);if(p.tr.length>TRAIL*STRIDE)p.tr.splice(0,STRIDE);
     const far=p.loc&&Math.hypot(p.x-Y.sx,p.y-Y.sy)>260*Y.k;
@@ -475,6 +740,50 @@ function drawAir(){
       cx.beginPath();cx.moveTo(tr[s*STRIDE],tr[s*STRIDE+1]);for(let i=s+1;i<=e;i++)cx.lineTo(tr[i*STRIDE],tr[i*STRIDE+1]);cx.stroke();}}
 }
 function sailColor(a){return col(Y.trim,(1-Y.trim)*.9,a)}
+// force on the sail 0..1: how trimmed x how fast (the sheet is in and the yacht is driving)
+function sailForce(){const v=MV&&MV.state?MV.state.v:0,vr=MV&&MV.P?MV.P.vRef:300;return Math.max(0,Math.min(1,Y.trim*(.35+.65*Math.min(1,v/vr))));}
+function sailGlow(F){ // the loaded sail lights the air in front of it: a warm glow pushed toward the bow, by force
+  const a=F*SAIL_GLOW;if(a<.02)return;const p=Y.pts,k=Y.k,n=p.length/2,fx=Math.sin(Y.h),fy=-Math.cos(Y.h),L=(14+24*F)*k*Math.min(1.6,.5+.5*SAIL_GLOW);
+  const mx=(p[0]+p[n*2-2])/2,my=(p[1]+p[n*2-1])/2;
+  const gr=cx.createLinearGradient(mx,my,mx+fx*L,my+fy*L);gr.addColorStop(0,`rgba(255,246,228,${Math.min(.85,.6*a).toFixed(3)})`);
+  gr.addColorStop(.4,`rgba(255,236,206,${Math.min(.5,.28*a).toFixed(3)})`);gr.addColorStop(1,'rgba(255,230,196,0)');
+  cx.save();cx.globalCompositeOperation='lighter';if('filter' in cx)cx.filter=`blur(${(3*k).toFixed(1)}px)`;cx.fillStyle=gr;cx.beginPath();cx.moveTo(p[0],p[1]);
+  for(let i=1;i<n;i++)cx.lineTo(p[i*2],p[i*2+1]);
+  for(let i=n-1;i>=0;i--){const s=i/(n-1),w=Math.sin(Math.PI*Math.min(1,s*1.15))**.6;cx.lineTo(p[i*2]+fx*L*(.35+.65*w),p[i*2+1]+fy*L*(.35+.65*w));}
+  cx.closePath();cx.fill();if('filter' in cx)cx.filter='none';
+  // and the cloth itself carries the load: a bright core along the belly
+  cx.strokeStyle=`rgba(255,250,240,${Math.min(.9,.5*a).toFixed(3)})`;cx.lineWidth=(4+3*F)*k;cx.globalAlpha=.35;
+  cx.beginPath();cx.moveTo(p[0],p[1]);for(let i=1;i<n;i++)cx.lineTo(p[i*2],p[i*2+1]);cx.stroke();cx.restore();}
+function sailFlow(F){ // the sail's own air: lines that hug both faces luff to leech, the lee ones faster; luffing = blue, torn off
+  if(SAIL_FLOW<=0)return;const p=Y.pts,k=Y.k,n=p.length/2,tr=Y.trim,lf=1-tr,sp=MV&&MV.state?Math.min(1,MV.state.v/(MV.P.vRef||300)):0;
+  const ex=p[n*2-2]-p[0],ey=p[n*2-1]-p[1],el=Math.hypot(ex,ey)||1,cxu=ex/el,cyu=ey/el,nx=Y.nX,ny=Y.nY; // chord, lee normal
+  const tx=p[n*2-2]-p[n*2-4],ty=p[n*2-1]-p[n*2-3],tl=Math.hypot(tx,ty)||1,txu=tx/tl,tyu=ty/tl; // leech tangent
+  const LANES=[[3,1.5],[7,1.25],[12.5,1.05],[-4,.8],[-9.5,.7]]; // offset (px at k 1), speed x (lee side faster: the flow speeds up there)
+  const A=(.22+.55*Math.max(F,.35*lf))*Math.min(1.5,SAIL_FLOW);if(A<.02)return;
+  cx.save();cx.lineCap='round';cx.lineJoin='round';
+  for(let j=0;j<LANES.length;j++){const[o0,vs]=LANES[j],lee=o0>0,o=o0*k*(1-.25*lf);
+    const pts=[];const up=14*k; // in from upwind of the luff, along the chord
+    for(let i=3;i>=1;i--){const d=up*i/3;pts.push([p[0]-cxu*d+nx*o*(1+.4*i/3),p[1]-cyu*d+ny*o*(1+.4*i/3)]);}
+    for(let i=0;i<n;i++){const s=i/(n-1);let ox=nx*o,oy=ny*o;
+      if(lee&&lf>.05){const tear=lf*lf*sm01((s-.15)/.5)*(9*k)*(Math.sin(t*9+j*1.7+s*6)*.6+.6);ox+=nx*tear;oy+=ny*tear;} // separated: the lee lines lift off
+      pts.push([p[i*2]+ox,p[i*2+1]+oy]);}
+    const tail=(16+10*F)*k,lx=pts[pts.length-1][0],ly=pts[pts.length-1][1];
+    for(let i=1;i<=4;i++){const d=tail*i/4,wob=lf*Math.sin(t*11+j*2.1+i*1.3)*4*k*i/4;pts.push([lx+txu*d-tyu*wob,ly+tyu*d+txu*wob]);}
+    const a=Math.min(.85,A*(lee?1:.6)*(1-.12*Math.abs(o0)/12.5)),w=(lee?1.1:.9)*k*(.7+.5*F);
+    const c=col(tr,lf*.95,1),rgb=c.slice(5,c.lastIndexOf(','));
+    const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const PL=cum[cum.length-1]||1;
+    const at=d=>{let i=1;while(i<cum.length-1&&cum[i]<d)i++;const u=(d-cum[i-1])/((cum[i]-cum[i-1])||1);return[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*u,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*u];};
+    // the thread: faint, always there
+    cx.strokeStyle=`rgba(${rgb},${(a*.3).toFixed(3)})`;cx.lineWidth=w*.8;
+    cx.beginPath();cx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)cx.lineTo(pts[i][0],pts[i][1]);cx.stroke();
+    // pulses riding it luff to leech, faster on the lee side and with speed; each brightens toward its head
+    const spd=(.35+1.6*sp*vs*(.4+.6*Math.max(F,.2)))*(narrow?.9:1),seg=PL*.3;
+    for(let q=0;q<2;q++){const u=((t*spd+j*.37+q*.5)%1+1)%1,hd=u*(PL+seg);
+      for(let r=0;r<6;r++){const d0=hd-seg*(r+1)/6,d1=hd-seg*r/6;if(d1<0||d0>PL)continue;
+        const p0=at(Math.max(0,d0)),p1=at(Math.min(PL,d1)),fade=Math.min(1,Math.min(hd,PL+seg-hd)/(seg*.6));
+        cx.strokeStyle=`rgba(${rgb},${(a*(1-r/6)*fade).toFixed(3)})`;cx.lineWidth=w*(1.25-r*.08);
+        cx.beginPath();cx.moveTo(p0[0],p0[1]);cx.lineTo(p1[0],p1[1]);cx.stroke();}}}
+  cx.restore();}
 function drawSail(){
   const p=Y.pts,k=Y.k,S=O.sail;
   cx.save();cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='rgba(17,14,13,.55)';cx.lineWidth=(S==='glow'?2.4:1.8)*k+2.6;
@@ -486,8 +795,9 @@ function drawSail(){
     cx.closePath();cx.fillStyle=sailColor(.85);cx.fill();
     cx.strokeStyle=sailColor(1);cx.lineWidth=1.2*k;cx.beginPath();cx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)cx.lineTo(p[i],p[i+1]);cx.stroke();
   }else{
+    const F=sailForce();sailGlow(F);sailFlow(F);
     if(S==='glow'){cx.save();cx.shadowColor=col(Y.trim,1-Y.trim,.95);cx.shadowBlur=12*k;}
-    cx.strokeStyle=sailColor(S==='glow'?1:.95);cx.lineWidth=(S==='glow'?2.4:1.8)*k;
+    cx.strokeStyle=sailColor(S==='glow'?1:.95);cx.lineWidth=((S==='glow'?2.4:1.8)+(SAIL_GLOW>0?.7*F:0))*k;
     cx.beginPath();cx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)cx.lineTo(p[i],p[i+1]);cx.stroke();
     if(S==='glow')cx.restore();
   }
@@ -530,29 +840,34 @@ function drawHull(){
 }
 function draw(){cx.clearRect(0,0,W,H);
   if(O.mask==='1')mask.paint(cx,'rgba(233,162,90,.28)');
-  drawAir();drawTracks();drawHull();drawSail();}
+  afDraw();drawAir();drawTracks();drawHull();drawSail();}
 
 /* ---------- language: English / Spanish (voseo, like the game) ---------- */
 const EN={},ES={
   fm:'El ojo de la tormenta',fh:'Navegá con nosotros',fl:'¡Empezá tu viaje ahora!',fb:'Agregá Upwind a deseados en Steam',
-  fc:'Prensa, negocios y eventos · <a href="mailto:press@contraviento.studio">press@contraviento.studio</a> · <a href="https://impress.games/press-kit/contraviento/upwind" target="_blank" rel="noopener">Kit de prensa</a> · <a href="https://www.instagram.com/upwind.game/" target="_blank" rel="noopener">Instagram</a>',
-  m4:'Éter <span>El Cortante</span>',h4:'Reconocimientos y apoyo',aw:'Premios y selecciones',sp:'Con el apoyo de',
+  fc:'Prensa, negocios y eventos · <a href="mailto:press@contraviento.studio">press@contraviento.studio</a> · <a href="presskit/es/">Kit de prensa</a> · <a href="https://www.instagram.com/upwind.game/" target="_blank" rel="noopener">Instagram</a>',
+  m4:'Éter <span>El Cortante</span>',h4:'Distinciones y apoyo',aw:'Premios y selecciones',sp:'Con el apoyo de',
   m3:'Pasado <span>Las profundidades</span>',h3:'Atravesá un mundo gobernado por el viento',
   m2:'Armonista <span>Catedral</span>',h2:'Viví el carrovelismo',l2s:'con mecánicas de juego únicas',
   m1:'Presente <span>El refugio de Vayu</span>',h1:'Sentí el viento',l1s:'en una simulación inmersiva',
   tag:'Una aventura de carrovelismo.',sb:'Agregar a deseados en Steam',
-  sl:'<a href="https://impress.games/press-kit/contraviento/upwind" target="_blank" rel="noopener">Kit de prensa</a> · <a href="mailto:press@contraviento.studio">Contacto</a>',
+  sl:'<a href="presskit/es/">Kit de prensa</a> · <a href="mailto:press@contraviento.studio">Contacto</a>',
   tm:'Tráiler',tw:'Ver en YouTube',tp:'Reproducir el tráiler',
   cb:'Subí',cs:'para navegar hacia la tormenta',
   a_arch:'El velero pasa bajo un arco de cristal.',a_vigil:'Vayu, junto al velero, mira la columna de tormenta.',a_canyon:'El velero remonta un cañón entre líneas de viento.',a_run:'Vayu corre sobre la arena encendida.'};
 document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);document.querySelectorAll('[data-tl]').forEach(e=>EN[e.dataset.tl]=e.getAttribute('aria-label'));document.querySelectorAll('[data-ta]').forEach(e=>EN[e.dataset.ta]=e.alt);
 let lang='en';try{lang=qs.get('lang')||localStorage.getItem('cv.lang')||(/^es/i.test(navigator.language||'')?'es':'en')}catch(_){}
+// Long single words (CARROVELISMO, RECONOCIMIENTOS) must never run off the screen: shrink that heading until it fits.
+function fitHeads(){let ch=false;document.querySelectorAll('h2').forEach(h=>{const o=h.style.fontSize;h.style.fontSize='';
+  for(let i=0;i<6&&h.scrollWidth>h.clientWidth+1;i++){const f=parseFloat(getComputedStyle(h).fontSize);h.style.fontSize=Math.floor(f*h.clientWidth/h.scrollWidth)+'px';}
+  if(h.style.fontSize!==o)ch=true;});return ch;}
 function setLang(l,re){lang=l==='es'?'es':'en';const D=lang==='es'?ES:EN;
   document.querySelectorAll('[data-t]').forEach(e=>{const v=D[e.dataset.t];if(v!=null&&e.innerHTML!==v)e.innerHTML=v;});
   document.querySelectorAll('[data-ta]').forEach(e=>{const v=D[e.dataset.ta];if(v!=null)e.alt=v;});
   document.querySelectorAll('[data-tl]').forEach(e=>{const v=D[e.dataset.tl];if(v!=null)e.setAttribute('aria-label',v);});
   document.documentElement.lang=lang;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   try{localStorage.setItem('cv.lang',lang)}catch(_){}
+  fitHeads();
   if(re){buildPath();size();buildMoves();maskDirty=true;}} // text sizes change: course + air shapes follow
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b&&b.dataset.lang!==lang)setLang(b.dataset.lang,true);});
 setLang(lang,false);
@@ -575,18 +890,20 @@ let last=performance.now();
 function loop(now){const dt=Math.min(1/30,Math.max(1/240,(now-last)/1000));last=now;step(dt);draw();requestAnimationFrame(loop);}
 let started=false,userScrolled=false;
 addEventListener('wheel',()=>userScrolled=true,{passive:true});addEventListener('touchstart',()=>userScrolled=true,{passive:true});addEventListener('keydown',()=>userScrolled=true);
-function relayout(){setSky();TRK.forEach(a=>a.length=0);DUST.length=0;prevYP=null;const atBottom=!userScrolled;buildPath();if(atBottom)scrollTo(0,document.documentElement.scrollHeight);lastSY=scrollY;size();buildMoves();resetSail();maskDirty=true;}
+function relayout(){fitHeads();AF.noz=null;AF.gw=0;setSky();TRK.forEach(a=>a.length=0);DUST.length=0;prevYP=null;const atBottom=!userScrolled;buildPath();if(atBottom)scrollTo(0,document.documentElement.scrollHeight);lastSY=scrollY;size();buildMoves();resetSail();maskDirty=true;}
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 addEventListener('resize',relayout);
+if(document.fonts)document.fonts.ready.then(()=>{if(fitHeads())relayout();});
 document.querySelectorAll('img').forEach(i=>{if(!i.complete)i.addEventListener('load',()=>{maskDirty=true;},{once:true})});
 document.fonts&&document.fonts.ready.then(relayout);
 addEventListener('load',relayout);
 relayout();
 for(const p of P)place(p,true);
+if(qs.get('at')){const at=+qs.get('at');setTimeout(()=>{userScrolled=true;scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*(1-at));},900);} // review frames: ?at=0..1 = progress up the page
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)ptr={x:e.clientX,y:e.clientY}},{passive:true});
 addEventListener('pointerleave',()=>ptr=null);addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr=null});
 window.__tick=(n,scrollBy)=>{for(let i=0;i<n;i++){if(scrollBy)scrollTo(0,scrollY+scrollBy);step(1/60);}draw();const ms=MV.state;return{trim:+Y.trim.toFixed(2),h:Math.round(Y.h/D2R),v:Math.round(O.man==='plan'?ms.v:S.v),mode:O.man==='plan'?ms.mode+(ms.kind?':'+ms.kind:''):S.mode,prog:+prog.toFixed(3),sx:Math.round(Y.sx),sy:Math.round(Y.sy),dust:DUST.length}};
-window.__path=()=>path;
+window.__path=()=>path;window.__draw=draw;window.__air=AF;window.__step=(dt,n)=>{for(let i=0;i<(n||1);i++){t+=0;step(dt);}draw();};window.__sail=()=>({sx:Y.sx,sy:Y.sy,h:Y.h,trim:Y.trim,beta:Y.beta,v:MV&&MV.state.v,mode:MV&&MV.state.mode,F:sailForce()});
 if(reduce){for(let i=0;i<90;i++)step(1/60);draw();addEventListener('scroll',()=>{for(let i=0;i<20;i++)step(1/60);draw()},{passive:true});}
 else requestAnimationFrame(loop);
 })();

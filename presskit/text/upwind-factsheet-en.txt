@@ -1,0 +1,102 @@
+Upwind — Press kit
+Sailing. On land.
+
+Updated: November 22, 2026
+
+== Fact sheet ==
+Developer: Contraviento
+Publisher: Self-published
+Based in: Buenos Aires, Argentina
+Release date: PC: to be announced
+Platform: PC (Steam)
+Status: In development, pre-release
+Price: To be announced
+Genres: Adventure, Indie, Exploration, Atmospheric
+Players: Single-player
+Languages: English, Spanish
+Engine: Unreal Engine 5
+Steam: https://store.steampowered.com/app/4103810/Upwind/
+Website: https://contraviento.studio/
+Contact: press@contraviento.studio
+
+== Short description ==
+Upwind is a land sailing adventure where you master sailing inspired mechanics on your journey to heal a broken world.
+
+== About the game ==
+Upwind is a land sailing adventure where you master sailing inspired mechanics on your journey to heal a broken world.
+Trim your sail, lean your body and master the wind to cross an unforgiving, eroded world to reach The Shear.
+
+Land sailing is a real sport that combines the art of sailing with the rush of karting. Almost nobody gets to experience it. In Upwind, you pilot a customizable land yacht through a strange, desolate world shaped entirely by wind.
+Customize your yacht. Customize your yacht to face environment specific dangers… or just for looks.
+Sail through navigation scenarios. Land sail through hostile environments, each with its own navigation challenges.
+Decipher the past. Find the ruins of fallen civilizations and use their knowledge of nature to upgrade your yacht and reach new zones in your journey to reach The Shear.
+
+== Features ==
+- Land sailing experience: We worked hard to make it immersive, getting you as close as possible to the real thing.
+- Sailing inspired mechanics: Sailing in Upwind is grounded in the real sport, just far more accessible.
+- Wind as a mechanic: The wind shapes every ride and shifts in surprising ways. A few of them you'll only discover on the journey.
+- Customizable land yacht: Craft and equip parts from gathered resources and knowledge: sand wheels, skis, special sails, and secret parts.
+- Varied terrain: Each zone asks for its own way of sailing.
+- Traces of the past: Ruins of those who came before line the way.
+
+== History ==
+Upwind started with a simple question: what if you could feel what land sailing is like? It's a real sport, fast and rough and completely wind-dependent, but almost nobody gets to try it.
+It started as a solo dev project and as it got validation and support from ADVA and Orillas Nuevas it grew into a full team and became a land sailing adventure. In 2025, Upwind won Best MPVP at EVA (Argentina's biggest expo).
+
+== Trailer ==
+Gameplay Trailer (English): https://www.youtube.com/watch?v=LHZCQs_Ar84
+
+== Awards and selections ==
+- Official Selection, Nominee · Excellence in Audio — IDA, August 1, 2026
+- Official Selection · Mentorship Program — IncuBAte · Buenos Aires Government, July 14, 2026
+- Official selection, EVA Play 2026 — EVA Play, 2026
+- Seal recipient — Sello Buen Diseño, 2026
+- Winner · Best MPVP — EVA, November 8, 2025
+- Development Grant Recipient — Orillas Nuevas · French Embassy, November 5, 2025
+- Official Selection · Mentorship Program — ADVA, April 30, 2025
+- Steam Sale selection — IDA
+
+Supported by: IncuBAte, Fondo Enlace, Ambassade de France, Institut Français, Fundación Williams, Fundación Medifé
+Built with: Unreal Engine, FMOD. Made using FMOD Studio by Firelight Technologies Pty Ltd.
+
+== About Contraviento ==
+Contraviento is an independent studio based in Buenos Aires.
+Our vision is to make high quality games with original concepts and identity.
+
+== Credits ==
+Diego Schvartzman — Game Direction, Development, Tech Art
+Jonathan Junyent — Art Direction
+Maxi Morales — Music & Sound Design
+Thomas Basualdo — Game Designer / Producer
+Ivan Zanorin — Lead 3D Art
+Sol Azpiroz — Lead Concept Artist
+Bruno Galeano Marchese — Concept Artist
+Gastón Johansen — UI / UX Designer
+Matías de la Cruz — 3D Artist
+Martín Lacunza — Game / Level Designer
+Franco D'Amico — Game / Level Designer
+Aixa Pascal — 3D Artist
+Seba Azcurra — 3D Artist
+Nahuel Pochelú — Concept Artist
+Cinthia Cañete — Marketing
+Mario (Zyonky) — 3D Artist
+Eber Riera — 3D Artist
+Carlos Zuniga — 3D Artist
+Lucas Valdez — 3D Artist
+Maica Prados — 3D Artist
+Joanatan Vogel — 3D Character Artist
+Martín Pelaez — Concept Artist
+Rodrigo Olivera — Character Concept Artist
+Franco Vaca — Concept Artist
+Juan Sibilla — Level Designer
+Mateo Tedín — Sr Concept Artist
+Nano Bevacqua — Cinematic Consultant
+Juan Martín Hsu — Cinematic Consultant
+
+== Follow ==
+Instagram: https://www.instagram.com/upwind.game/
+X / Twitter: https://x.com/UpwindGame
+LinkedIn: https://ar.linkedin.com/company/contravientostudio
+Linktree: https://linktr.ee/upwind.game
+
+All assets on this page are free to use in coverage of Upwind.

@@ -12,7 +12,11 @@
 function AirMask(o){
   o=o||{};
   const C=o.cell||5, WAKE=o.wake||200, dir=o.dir||'down', TP=o.textPad==null?4:o.textPad, BIG=1e9;
-  const cv=document.createElement('canvas'), cx=cv.getContext('2d',{willReadFrequently:true});
+  let cv=document.createElement('canvas'), cx=cv.getContext('2d',{willReadFrequently:true});
+  // pixels unreadable (page opened from disk = file://, or images from another origin): drawing an image taints the
+  // canvas for good and getImageData throws every frame (no yacht, page frozen), so start over on a clean canvas
+  // and block the air with each image's box instead of its pixels
+  let boxesOnly=false;
   let gw=0,gh=0,solid=null,dOut=null,dIn=null,sd=null,wk=null;
   const out={d:BIG,nx:0,ny:0,wk:0};
   const rg=document.createRange();
@@ -36,7 +40,7 @@ function AirMask(o){
   }
   function rebuild(W,H,els,extra){
     const ngw=Math.ceil(W/C)+2,ngh=Math.ceil(H/C)+2;
-    if(ngw!==gw||ngh!==gh){gw=ngw;gh=ngh;cv.width=gw;cv.height=gh;const n=gw*gh;
+    if(ngw!==gw||ngh!==gh||!cv.width){gw=ngw;gh=ngh;cv.width=gw;cv.height=gh;const n=gw*gh;
       solid=new Uint8Array(n);dOut=new Float32Array(n);dIn=new Float32Array(n);sd=new Float32Array(n);wk=new Float32Array(n);}
     cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,gw,gh);cx.setTransform(1/C,0,0,1/C,0,0);cx.fillStyle='#fff';
     const M=120;
@@ -45,13 +49,18 @@ function AirMask(o){
       if(getComputedStyle(el).visibility==='hidden')continue;
       const k=el.dataset.ob;
       if(k==='alpha'&&el.tagName==='IMG'){
-        if(el.complete&&el.naturalWidth){try{cx.drawImage(el,r.left,r.top,r.width,r.height)}catch(e){cx.fillRect(r.left,r.top,r.width,r.height)}}
+        if(boxesOnly)cx.fillRect(r.left,r.top,r.width,r.height);
+        else if(el.complete&&el.naturalWidth){try{cx.drawImage(el,r.left,r.top,r.width,r.height)}catch(e){cx.fillRect(r.left,r.top,r.width,r.height)}}
       }else if(k==='text'){const l=[];textRects(el,l);for(const q of l)cx.fillRect(q.left-TP,q.top-TP*.4,q.width+2*TP,q.height+TP*.8);}
       else if(k==='pill'){cx.beginPath();if(cx.roundRect)cx.roundRect(r.left,r.top,r.width,r.height,r.height/2);else cx.rect(r.left,r.top,r.width,r.height);cx.fill();}
       else cx.fillRect(r.left,r.top,r.width,r.height);
     }
     if(extra)extra(cx);
-    const px=cx.getImageData(0,0,gw,gh).data,n=gw*gh;
+    let px;try{px=cx.getImageData(0,0,gw,gh).data}catch(e){
+      if(boxesOnly)throw e;
+      boxesOnly=true;cv=document.createElement('canvas');cx=cv.getContext('2d',{willReadFrequently:true});gw=gh=0;
+      return rebuild(W,H,els,extra);}
+    const n=gw*gh;
     for(let i=0;i<n;i++)solid[i]=px[i*4+3]>90?1:0;
     chamfer(solid,1,dOut);chamfer(solid,0,dIn);
     for(let i=0;i<n;i++)sd[i]=(solid[i]?-(dIn[i]-.5):(dOut[i]-.5))*C;
