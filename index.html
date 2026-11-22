@@ -55,6 +55,7 @@ a{color:inherit}
 /* the game's pictures, full width: the yacht and the air cross them; top and bottom melt into the night */
 .band{position:relative;z-index:1;margin:0;align-self:stretch;height:min(108vh,70vw);min-height:100%}
 .band picture{display:block;height:100%}
+@media (min-width:701px){.band.up img{height:88%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent)}}
 .band img{width:100%;height:100%;object-fit:cover;display:block;
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 62%,transparent 98%)}
 .leg .blk{width:min(470px,40vw);margin:0 0 6vh 7vw;align-self:end}
@@ -79,7 +80,7 @@ p{margin:0 0 14px}
 .laur{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center;margin-top:10px}
 .leg.marks .blk{width:min(640px,46vw)}
 .laur img{height:84px;width:auto}
-.sup{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;margin-top:12px;opacity:.92}.sup img{height:40px;width:auto}
+.sup{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;margin-top:12px;opacity:.92}.sup img{height:40px;width:auto}.sup img.big{height:62px}
 .mail{font:700 clamp(18px,2.2vw,28px)/1.2 var(--wide);font-stretch:110%;word-break:break-word}
 .arrive{min-height:100svh;display:grid;justify-items:center;align-content:start;text-align:center;padding:44vh 0 10vh}
 .arrive .blk{width:min(560px,70vw)}
@@ -131,7 +132,7 @@ p{margin:0 0 14px}
   .start{padding-bottom:calc(140px + 4vh)}
   .btn{font-size:12.5px;padding:13px 18px}.cue small{max-width:none;white-space:nowrap;font-size:11px}
   .laur img{height:58px}.laur{gap:12px 14px}
-  .sup img{height:30px}.sup{gap:16px 20px}
+  .sup img{height:30px}.sup img.big{height:46px}.sup{gap:16px 20px}
 }
 </style>
 </head>
@@ -156,13 +157,13 @@ p{margin:0 0 14px}
     <p class="lab" data-ob="text" data-t="aw">Awards and selections</p>
     <div class="laur"><img src="assets/mark-eva-winner.webp" width="359" height="320" alt="EVA Awards 2025 winner, Best MPVP" data-ob="alpha"><img src="assets/mark-ida-audio.webp" width="366" height="320" alt="IDA 2025 nominee, Excellence in Audio" data-ob="alpha"><img src="assets/mark-ida-steam.webp" width="366" height="320" alt="IDA Steam Sale selection" data-ob="alpha"><img src="assets/mark-eva-play.webp" width="320" height="320" alt="EVA Play 2026 selection" data-ob="alpha"><img src="assets/mark-sbd.webp" width="312" height="174" alt="Sello Buen Diseño" data-ob="alpha"></div>
     <p class="lab" data-ob="text" data-t="sp">Supported by</p>
-    <div class="sup"><img src="assets/mark-incubate.webp" width="1129" height="282" alt="IncuBAte" data-ob="alpha"><img src="assets/mark-enlace.webp" width="555" height="320" alt="Fondo Enlace" data-ob="alpha"><img src="assets/mark-ambassade.webp" width="381" height="320" alt="Ambassade de France" data-ob="alpha"><img src="assets/mark-institut.webp" width="477" height="320" alt="Institut Français" data-ob="alpha"><img src="assets/mark-williams.webp" width="773" height="285" alt="Fundación Williams" data-ob="alpha"><img src="assets/mark-medife.webp" width="626" height="266" alt="Fundación Medifé" data-ob="alpha"></div>
+    <div class="sup"><img src="assets/mark-incubate.webp" width="1129" height="282" alt="IncuBAte" data-ob="alpha"><img src="assets/mark-enlace.webp" width="555" height="320" alt="Fondo Enlace" data-ob="alpha"><img class="big" src="assets/mark-ambassade-short.webp" width="381" height="214" alt="Ambassade de France" data-ob="alpha"><img src="assets/mark-institut.webp" width="477" height="320" alt="Institut Français" data-ob="alpha"><img src="assets/mark-williams.webp" width="773" height="285" alt="Fundación Williams" data-ob="alpha"><img src="assets/mark-medife.webp" width="626" height="266" alt="Fundación Medifé" data-ob="alpha"></div>
   </div></section>
   <section class="leg"><figure class="band"><picture><source media="(max-width: 700px)" srcset="assets/shot-vigil-45-640.webp 640w, assets/shot-vigil-45-860.webp 860w" sizes="100vw"><img src="assets/shot-vigil-1200.webp" srcset="assets/shot-vigil-720.webp 720w, assets/shot-vigil-1200.webp 1200w, assets/shot-vigil-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Vayu stands beside the yacht and looks at the storm column." data-ta="a_vigil" loading="lazy" style="object-position:42% 50%"></picture></figure><div class="blk" data-lane="l">
     <p class="meta" data-ob="text" data-t="m3">Past <span>The Deep</span></p>
     <h2 data-ob="text" data-t="h3">Cross a world ruled by the wind</h2>
   </div></section>
-  <section class="leg r"><figure class="band"><picture><source media="(max-width: 700px)" srcset="assets/shot-canyon-45-640.webp 640w, assets/shot-canyon-45-860.webp 860w" sizes="100vw"><img src="assets/shot-canyon-1200.webp" srcset="assets/shot-canyon-720.webp 720w, assets/shot-canyon-1200.webp 1200w, assets/shot-canyon-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="The yacht sails up a canyon, wind lines streaming past." data-ta="a_canyon" loading="lazy" style="object-position:50% 50%"></picture></figure><div class="blk" data-lane="r">
+  <section class="leg r"><figure class="band up"><picture><source media="(max-width: 700px)" srcset="assets/shot-canyon-45-640.webp 640w, assets/shot-canyon-45-860.webp 860w" sizes="100vw"><img src="assets/shot-canyon-1200.webp" srcset="assets/shot-canyon-720.webp 720w, assets/shot-canyon-1200.webp 1200w, assets/shot-canyon-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="The yacht sails up a canyon, wind lines streaming past." data-ta="a_canyon" loading="lazy" style="object-position:50% 50%"></picture></figure><div class="blk" data-lane="r">
     <p class="meta" data-ob="text" data-t="m2">Harmonist <span>Cathedral</span></p>
     <h2 data-ob="text" data-t="h2">Experience land sailing</h2>
     <p class="sub" data-ob="text" data-t="l2s">with unique game mechanics</p>
