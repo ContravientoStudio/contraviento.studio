@@ -56,7 +56,8 @@ a{color:inherit}
 /* the game's pictures, full width: the yacht and the air cross them; top and bottom melt into the night */
 .band{position:relative;z-index:1;margin:0;align-self:stretch;height:min(108vh,70vw);min-height:100%}
 .band picture{display:block;height:100%}
-@media (min-width:701px){.band.up img{height:88%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent)}}
+/* canyon: the yacht is at 82-95 % of the picture's height: its img keeps the bottom edge (inline object-position 50% 100%), fade only the last 11 % */
+@media (min-width:701px){.band.up img{height:88%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 89%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 89%,transparent)}}
 .band img{width:100%;height:100%;object-fit:cover;display:block;
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 62%,transparent 98%)}
 .leg .blk{width:min(470px,40vw);margin:0 0 6vh 7vw;align-self:end}
@@ -173,7 +174,7 @@ p{margin:0 0 14px}
     <p class="meta" data-ob="text" data-t="m3">Past <span>The Deep</span></p>
     <h2 data-ob="text" data-t="h3">Cross a world ruled by the wind</h2>
   </div></section>
-  <section class="leg r"><figure class="band up"><picture><source media="(max-width: 700px)" srcset="assets/shot-canyon-45-640.webp 640w, assets/shot-canyon-45-860.webp 860w" sizes="100vw"><img src="assets/shot-canyon-1200.webp" srcset="assets/shot-canyon-720.webp 720w, assets/shot-canyon-1200.webp 1200w, assets/shot-canyon-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="The yacht sails up a canyon, wind lines streaming past." data-ta="a_canyon" loading="lazy" style="object-position:50% 50%"></picture></figure><div class="blk" data-lane="r">
+  <section class="leg r"><figure class="band up"><picture><source media="(max-width: 700px)" srcset="assets/shot-canyon-45-640.webp 640w, assets/shot-canyon-45-860.webp 860w" sizes="100vw"><img src="assets/shot-canyon-1200.webp" srcset="assets/shot-canyon-720.webp 720w, assets/shot-canyon-1200.webp 1200w, assets/shot-canyon-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="The yacht sails up a canyon, wind lines streaming past." data-ta="a_canyon" loading="lazy" style="object-position:50% 100%"></picture></figure><div class="blk" data-lane="r">
     <p class="meta" data-ob="text" data-t="m2">Harmonist <span>Cathedral</span></p>
     <h2 data-ob="text" data-t="h2">Experience land sailing</h2>
     <p class="sub" data-ob="text" data-t="l2s">with unique game mechanics</p>
