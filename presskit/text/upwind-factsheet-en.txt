@@ -55,7 +55,6 @@ Gameplay Trailer (English): https://www.youtube.com/watch?v=LHZCQs_Ar84
 - Winner · Best MPVP — EVA, November 8, 2025
 - Development Grant Recipient — Orillas Nuevas · French Embassy, November 5, 2025
 - Official Selection · Mentorship Program — ADVA, April 30, 2025
-- Steam Sale selection — IDA
 
 Supported by: IncuBAte, Fondo Enlace, Ambassade de France, Institut Français, Fundación Williams, Fundación Medifé
 Built with: Unreal Engine, FMOD. Made using FMOD Studio by Firelight Technologies Pty Ltd.

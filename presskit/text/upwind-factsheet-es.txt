@@ -56,7 +56,6 @@ Tráiler de gameplay (en inglés): https://www.youtube.com/watch?v=LHZCQs_Ar84
 - Ganador · Mejor MPVP — EVA, 8 de noviembre de 2025
 - Beneficiario de subsidio de desarrollo — Orillas Nuevas · Embajada de Francia, 5 de noviembre de 2025
 - Selección oficial · Programa de mentorías — ADVA, 30 de abril de 2025
-- Selección para la Steam Sale — IDA
 
 Con el apoyo de: IncuBAte, Fondo Enlace, Ambassade de France, Institut Français, Fundación Williams, Fundación Medifé
 Hecho con: Unreal Engine, FMOD. Hecho con FMOD Studio de Firelight Technologies Pty Ltd.
