@@ -1,7 +1,7 @@
 Upwind — Press kit
 Navegación. En tierra firme.
 
-Actualizado: 22 de noviembre de 2026
+Actualizado: 3 de diciembre de 2026
 
 == Ficha técnica ==
 Desarrollador: Contraviento
@@ -50,6 +50,7 @@ Tráiler de gameplay (en inglés): https://www.youtube.com/watch?v=LHZCQs_Ar84
 == Premios y selecciones ==
 - Selección oficial, nominado · Excelencia en audio — IDA, 1 de agosto de 2026
 - Selección oficial · Programa de mentorías — IncuBAte · Gobierno de Buenos Aires, 14 de julio de 2026
+- Selección oficial, LAGS 2026 — Latin American Games Showcase, 2026
 - Selección oficial, EVA Play 2026 — EVA Play, 2026
 - Distinción — Sello Buen Diseño, 2026
 - Ganador · Mejor MPVP — EVA, 8 de noviembre de 2025

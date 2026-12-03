@@ -1,7 +1,7 @@
 Upwind — Press kit
 Sailing. On land.
 
-Updated: November 22, 2026
+Updated: December 3, 2026
 
 == Fact sheet ==
 Developer: Contraviento
@@ -49,6 +49,7 @@ Gameplay Trailer (English): https://www.youtube.com/watch?v=LHZCQs_Ar84
 == Awards and selections ==
 - Official Selection, Nominee · Excellence in Audio — IDA, August 1, 2026
 - Official Selection · Mentorship Program — IncuBAte · Buenos Aires Government, July 14, 2026
+- Official Selection, LAGS 2026 — Latin American Games Showcase, 2026
 - Official selection, EVA Play 2026 — EVA Play, 2026
 - Seal recipient — Sello Buen Diseño, 2026
 - Winner · Best MPVP — EVA, November 8, 2025
