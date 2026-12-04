@@ -179,7 +179,7 @@ p{margin:0 0 14px}
     <h2 data-ob="text" data-t="h2">Experience land sailing</h2>
     <p class="sub" data-ob="text" data-t="l2s">with unique game mechanics</p>
   </div></section>
-  <section class="leg"><figure class="band"><picture><source media="(max-width: 700px)" srcset="assets/shot-run-45-640.webp 640w, assets/shot-run-45-860.webp 860w" sizes="100vw"><img src="assets/shot-run-1200.webp" srcset="assets/shot-run-720.webp 720w, assets/shot-run-1200.webp 1200w, assets/shot-run-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Vayu runs across glowing sand." data-ta="a_run" loading="lazy" style="object-position:62% 50%"></picture></figure><div class="blk" data-lane="l">
+  <section class="leg"><figure class="band"><picture><source media="(max-width: 700px)" srcset="assets/shot-lighthouse-45-640.webp 640w, assets/shot-lighthouse-45-860.webp 860w" sizes="100vw"><img src="assets/shot-lighthouse-1200.webp" srcset="assets/shot-lighthouse-720.webp 720w, assets/shot-lighthouse-1200.webp 1200w, assets/shot-lighthouse-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="The yacht sails past tumbleweeds in the wind, the lighthouse glowing ahead." data-ta="a_lighthouse" loading="lazy" style="object-position:45% 60%"></picture></figure><div class="blk" data-lane="l">
     <p class="meta" data-ob="text" data-t="m1">Present <span>Vayu’s shelter</span></p>
     <h2 data-ob="text" data-t="h1">Feel the wind</h2>
     <p class="sub" data-ob="text" data-t="l1s">in an immersive simulation</p>
@@ -855,7 +855,7 @@ const EN={},ES={
   sl:'<a href="presskit/es/">Kit de prensa</a> · <a href="mailto:press@contraviento.studio">Contacto</a>',
   tm:'Tráiler',tw:'Ver en YouTube',tp:'Reproducir el tráiler',
   cb:'Subí',cs:'para navegar hacia la tormenta',
-  a_arch:'El velero pasa bajo un arco de cristal.',a_vigil:'Vayu, junto al velero, mira la columna de tormenta.',a_canyon:'El velero remonta un cañón entre líneas de viento.',a_run:'Vayu corre sobre la arena encendida.'};
+  a_arch:'El velero pasa bajo un arco de cristal.',a_vigil:'Vayu, junto al velero, mira la columna de tormenta.',a_canyon:'El velero remonta un cañón entre líneas de viento.',a_run:'Vayu corre sobre la arena encendida.',a_lighthouse:'El velero pasa entre cardos rusos en el viento, con el faro brillando adelante.'};
 document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);document.querySelectorAll('[data-tl]').forEach(e=>EN[e.dataset.tl]=e.getAttribute('aria-label'));document.querySelectorAll('[data-ta]').forEach(e=>EN[e.dataset.ta]=e.alt);
 let lang='en';try{lang=qs.get('lang')||localStorage.getItem('cv.lang')||(/^es/i.test(navigator.language||'')?'es':'en')}catch(_){}
 // Long single words (CARROVELISMO, RECONOCIMIENTOS) must never run off the screen: shrink that heading until it fits.
