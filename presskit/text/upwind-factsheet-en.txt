@@ -44,7 +44,7 @@ Upwind started with a simple question: what if you could feel what land sailing 
 It started as a solo dev project and as it got validation and support from ADVA and Orillas Nuevas it grew into a full team and became a land sailing adventure. In 2025, Upwind won Best MPVP at EVA (Argentina's biggest expo).
 
 == Trailer ==
-Gameplay Trailer (English): https://www.youtube.com/watch?v=LHZCQs_Ar84
+Gameplay Trailer (English): https://www.youtube.com/watch?v=K6s8uhvA6cQ
 
 == Awards and selections ==
 - Official Selection, Nominee · Excellence in Audio — IDA, August 1, 2026
