@@ -1,7 +1,7 @@
 Upwind — Press kit
 Navegación. En tierra firme.
 
-Actualizado: 3 de diciembre de 2026
+Actualizado: 18 de diciembre de 2026
 
 == Ficha técnica ==
 Desarrollador: Contraviento
@@ -50,6 +50,7 @@ Tráiler de gameplay (en inglés): https://www.youtube.com/watch?v=K6s8uhvA6cQ
 == Premios y selecciones ==
 - Selección oficial, nominado · Excelencia en audio — IDA, 1 de agosto de 2026
 - Selección oficial · Programa de mentorías — IncuBAte · Gobierno de Buenos Aires, 14 de julio de 2026
+- Beneficiario de subsidio — BA in Game, 2026
 - Selección oficial, LAGS 2026 — Latin American Games Showcase, 2026
 - Selección oficial, EVA Play 2026 — EVA Play, 2026
 - Distinción — Sello Buen Diseño, 2026
@@ -57,7 +58,7 @@ Tráiler de gameplay (en inglés): https://www.youtube.com/watch?v=K6s8uhvA6cQ
 - Beneficiario de subsidio de desarrollo — Orillas Nuevas · Embajada de Francia, 5 de noviembre de 2025
 - Selección oficial · Programa de mentorías — ADVA, 30 de abril de 2025
 
-Con el apoyo de: IncuBAte, Fondo Enlace, Ambassade de France, Institut Français, Fundación Williams, Fundación Medifé
+Con el apoyo de: IncuBAte, BA in Game, Fondo Enlace, Ambassade de France, Institut Français, Fundación Williams, Fundación Medifé
 Hecho con: Unreal Engine, FMOD. Hecho con FMOD Studio de Firelight Technologies Pty Ltd.
 
 == Sobre Contraviento ==
