@@ -79,10 +79,32 @@ p{margin:0 0 14px}
 .ctas{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .btn{display:inline-block;background:var(--bone);color:var(--ink);padding:14px 22px;font:700 14px/1 var(--wide);font-stretch:118%;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;text-shadow:none;border-radius:999px;white-space:nowrap}
 .tl{font:600 13px/1 var(--wide);letter-spacing:.12em;text-transform:uppercase;color:var(--bone-2)}.tl a{color:var(--bone)}
-.laur{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center;margin-top:10px}
 .leg.marks .blk{width:min(640px,46vw)}
-.laur img{height:84px;width:auto}
-.sup{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;margin-top:12px;opacity:.92}.sup img{height:40px;width:auto}.sup img.big{height:62px}
+.leg.marks .blk::before{background:radial-gradient(closest-side,#170e09bc 15%,transparent)}
+.marks .band::after{position:absolute;content:"";inset:0;background:linear-gradient(90deg,#100a08bf,rgba(20,12,10,.52) 31%,transparent 58%)}
+.programs,.laur,.sup{display:grid;align-items:center;max-width:618px}
+.programs{grid-template-columns:1fr 1fr;gap:24px;margin:10px 0 16px}
+.milestones{display:grid;grid-template-columns:1fr 21px 1fr;align-items:center;gap:5px;text-align:center;min-width:0}
+.milestones span{font:500 18px/1 var(--ui);color:var(--sand)}
+/* Keep each image box tight to the mark so the wind follows its silhouette. */
+.marks .blk img{justify-self:center;min-width:0;width:auto;max-width:100%;height:auto;max-height:84px}
+.laur{grid-template-columns:1fr 1fr .92fr 1.72fr 1.16fr 1.42fr;gap:18px}
+.marks .laur img{max-height:70px}
+.sup{grid-template-columns:repeat(4,1fr);gap:16px 26px;max-width:582px;margin-top:16px;opacity:.92}
+.marks .sup img{max-height:42px}
+.marks .sup .big{max-height:54px}
+.marks .sup .mentor{max-height:52px}
+@media (max-width:1050px){
+  .programs,.laur,.sup{max-width:380px}
+  .programs{grid-template-columns:1fr;gap:12px}
+  .milestones{gap:6%;min-height:84px}
+  .laur{grid-template-columns:repeat(3,1fr);gap:12px 24px}
+  .marks .laur img{max-height:62px}
+  .sup{grid-template-columns:repeat(6,1fr);gap:14px 12px}
+  .marks .sup img{grid-column:span 2;max-height:36px}
+  .marks .sup .mentor{grid-column:span 3}
+  .marks .sup .big{max-height:46px}
+}
 .mail{font:700 clamp(18px,2.2vw,28px)/1.2 var(--wide);font-stretch:110%;word-break:break-word}
 .arrive{min-height:100svh;display:grid;justify-items:center;align-content:start;text-align:center;padding:44vh 0 10vh}
 .arrive .blk{width:min(560px,70vw)}
@@ -140,8 +162,12 @@ p{margin:0 0 14px}
   .arrive .blk{width:62vw;margin-left:4vw}
   .start{padding-bottom:calc(140px + 4vh)}
   .btn{font-size:12.5px;padding:13px 18px}.cue small{max-width:none;white-space:nowrap;font-size:11px}
-  .laur img{height:58px}.laur{gap:12px 14px}
-  .sup img{height:30px}.sup img.big{height:46px}.sup{gap:16px 20px}
+  .leg.marks .blk{width:auto;margin-top:-17vw}
+  .leg.marks .blk::before{background:linear-gradient(transparent,#110e0dba 20%,#110e0dba 90%,transparent)}
+  .marks .band::after{display:none}
+  .laur{column-gap:19px}
+  .marks .sup img{max-height:29px}
+  .marks .sup .big{max-height:38px}
 }
 </style>
 </head>
@@ -166,9 +192,37 @@ p{margin:0 0 14px}
     <p class="meta" data-ob="text" data-t="m4">Aether <span>The Shear</span></p>
     <h2 data-ob="text" data-t="h4">Recognition and support</h2>
     <p class="lab" data-ob="text" data-t="aw">Awards and selections</p>
-    <div class="laur"><img src="assets/mark-eva-winner.webp" width="359" height="320" alt="EVA Awards 2025 winner, Best MPVP" data-ob="alpha"><img src="assets/mark-ida-audio.webp" width="366" height="320" alt="IDA 2025 nominee, Excellence in Audio" data-ob="alpha"><img src="assets/mark-ida-steam.webp" width="366" height="320" alt="IDA Steam Sale selection" data-ob="alpha"><img src="assets/mark-eva-play.webp" width="320" height="320" alt="EVA Play 2026 selection" data-ob="alpha"><img src="assets/mark-lags.webp" width="685" height="320" alt="Latin American Games Showcase 2026, official selection" data-ob="alpha"><img src="assets/mark-ba-in-game-grant.webp" width="442" height="320" alt="BA in Game, grant 2026" data-ob="alpha"><img src="assets/mark-sbd.webp" width="312" height="174" alt="Sello Buen Diseño" data-ob="alpha"></div>
+    <div class="programs">
+      <div class="milestones">
+        <img src="assets/mark-mpvp-selection.webp" width="1480" height="530" alt="MPVP mentorship selection, 2025" data-ta="a_mpvp" data-ob="alpha">
+        <span aria-hidden="true" data-ob="text">→</span>
+        <img src="assets/mark-eva-winner.webp" width="359" height="320" alt="EVA Awards 2025 winner, Best MPVP" data-ta="a_eva" data-ob="alpha">
+      </div>
+      <div class="milestones">
+        <img src="assets/mark-incubate-selection.webp" width="1480" height="530" alt="IncuBAte mentorship selection, 2026" data-ta="a_incubate" data-ob="alpha">
+        <span aria-hidden="true" data-ob="text">→</span>
+        <img src="assets/mark-incubate-standout.webp" width="1480" height="870" alt="IncuBAte Standout Project 2026, recognized for the team’s performance during the mentorship" data-ta="a_standout" data-ob="alpha">
+      </div>
+    </div>
+    <div class="laur">
+      <img src="assets/mark-ida-audio.webp" width="366" height="320" alt="IDA 2025 nominee, Excellence in Audio" data-ta="a_ida" data-ob="alpha">
+      <img src="assets/mark-ida-steam.webp" width="366" height="320" alt="IDA Steam Sale selection" data-ta="a_sale" data-ob="alpha">
+      <img src="assets/mark-eva-play.webp" width="320" height="320" alt="EVA Play 2026 selection" data-ta="a_play" data-ob="alpha">
+      <img src="assets/mark-lags.webp" width="685" height="320" alt="Latin American Games Showcase 2026, official selection" data-ta="a_lags" data-ob="alpha">
+      <img src="assets/mark-ba-in-game-grant.webp" width="442" height="320" alt="BA in Game, grant 2026" data-ta="a_grant" data-ob="alpha">
+      <img src="assets/mark-sbd.webp" width="312" height="174" alt="Sello Buen Diseño" data-ob="alpha">
+    </div>
     <p class="lab" data-ob="text" data-t="sp">Supported by</p>
-    <div class="sup"><img src="assets/mark-incubate.webp" width="1129" height="282" alt="IncuBAte" data-ob="alpha"><img src="assets/mark-ba-in-game.webp" width="527" height="320" alt="BA in Game" data-ob="alpha"><img src="assets/mark-enlace.webp" width="555" height="320" alt="Fondo Enlace" data-ob="alpha"><img class="big" src="assets/mark-ambassade-short.webp" width="381" height="214" alt="Ambassade de France" data-ob="alpha"><img src="assets/mark-institut.webp" width="477" height="320" alt="Institut Français" data-ob="alpha"><img src="assets/mark-williams.webp" width="773" height="285" alt="Fundación Williams" data-ob="alpha"><img src="assets/mark-medife.webp" width="626" height="266" alt="Fundación Medifé" data-ob="alpha"></div>
+    <div class="sup">
+      <img class="mentor" src="assets/mark-mpvp-adva.svg" width="240" height="90" alt="MPVP · ADVA" data-ob="alpha">
+      <img class="mentor" src="assets/mark-incubate-ba.svg" width="240" height="90" alt="IncuBAte · Buenos Aires Ciudad" data-ob="alpha">
+      <img src="assets/mark-ba-in-game.webp" width="527" height="320" alt="BA in Game" data-ob="alpha">
+      <img src="assets/mark-enlace.webp" width="555" height="320" alt="Fondo Enlace" data-ob="alpha">
+      <img class="big" src="assets/mark-ambassade-short.webp" width="381" height="214" alt="Ambassade de France" data-ob="alpha">
+      <img src="assets/mark-institut.webp" width="477" height="320" alt="Institut Français" data-ob="alpha">
+      <img src="assets/mark-williams.webp" width="773" height="285" alt="Fundación Williams" data-ob="alpha">
+      <img src="assets/mark-medife.webp" width="626" height="266" alt="Fundación Medifé" data-ob="alpha">
+    </div>
   </div></section>
   <section class="leg"><figure class="band"><picture><source media="(max-width: 700px)" srcset="assets/shot-vigil-45-640.webp 640w, assets/shot-vigil-45-860.webp 860w" sizes="100vw"><img src="assets/shot-vigil-1200.webp" srcset="assets/shot-vigil-720.webp 720w, assets/shot-vigil-1200.webp 1200w, assets/shot-vigil-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Vayu stands beside the yacht and looks at the storm column." data-ta="a_vigil" loading="lazy" style="object-position:42% 50%"></picture></figure><div class="blk" data-lane="l">
     <p class="meta" data-ob="text" data-t="m3">Past <span>The Deep</span></p>
@@ -848,6 +902,10 @@ const EN={},ES={
   fm:'El ojo de la tormenta',fh:'Navegá con nosotros',fl:'¡Empezá tu viaje ahora!',fb:'Agregá Upwind a deseados en Steam',
   fc:'Prensa, negocios y eventos · <a href="mailto:press@contraviento.studio">press@contraviento.studio</a> · <a href="presskit/es/">Kit de prensa</a> · <a href="https://www.instagram.com/upwind.game/" target="_blank" rel="noopener">Instagram</a>',
   m4:'Éter <span>El Cortante</span>',h4:'Distinciones y apoyo',aw:'Premios y selecciones',sp:'Con el apoyo de',
+  a_mpvp:'Selección para la mentoría MPVP 2025',a_eva:'Premio a Mejor MPVP en los EVA Awards 2025',
+  a_incubate:'Selección para la mentoría IncuBAte 2026',a_standout:'Proyecto destacado de IncuBAte 2026 por el desempeño del equipo durante la mentoría',
+  a_ida:'Nominación a Excelencia en Audio en los IDA 2025',a_sale:'Selección para la IDA Steam Sale',
+  a_play:'Selección para EVA Play 2026',a_lags:'Selección oficial del Latin American Games Showcase 2026',a_grant:'Subsidio de BA in Game 2026',
   m3:'Pasado <span>Las profundidades</span>',h3:'Atravesá un mundo gobernado por el viento',
   m2:'Armonista <span>Catedral</span>',h2:'Viví el carrovelismo',l2s:'con mecánicas de juego únicas',
   m1:'Presente <span>El refugio de Vayu</span>',h1:'Sentí el viento',l1s:'en una simulación inmersiva',

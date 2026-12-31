@@ -1,7 +1,7 @@
 Upwind — Press kit
 Sailing. On land.
 
-Updated: December 18, 2026
+Updated: December 31, 2026
 
 == Fact sheet ==
 Developer: Contraviento
@@ -47,17 +47,19 @@ It started as a solo dev project and as it got validation and support from ADVA 
 Gameplay Trailer (English): https://www.youtube.com/watch?v=K6s8uhvA6cQ
 
 == Awards and selections ==
+- IncuBAte Standout Project — Buenos Aires Government, End of mentorship (2026)
+  IncuBAte recognized Upwind for the team’s strong performance during the mentorship.
 - Official Selection, Nominee · Excellence in Audio — IDA, August 1, 2026
-- Official Selection · Mentorship Program — IncuBAte · Buenos Aires Government, July 14, 2026
+- IncuBAte Selection — Mentorship Program · Buenos Aires Government, July 14, 2026
 - Grant Recipient — BA in Game, 2026
 - Official Selection, LAGS 2026 — Latin American Games Showcase, 2026
 - Official selection, EVA Play 2026 — EVA Play, 2026
 - Seal recipient — Sello Buen Diseño, 2026
-- Winner · Best MPVP — EVA, November 8, 2025
+- MPVP Winner — Best MPVP · EVA Awards 2025, November 8, 2025
 - Development Grant Recipient — Orillas Nuevas · French Embassy, November 5, 2025
-- Official Selection · Mentorship Program — ADVA, April 30, 2025
+- MPVP Selection — ADVA · Mentorship Program, April 30, 2025
 
-Supported by: IncuBAte, BA in Game, Fondo Enlace, Ambassade de France, Institut Français, Fundación Williams, Fundación Medifé
+Supported by: MPVP · ADVA, IncuBAte · Ministerio de Desarrollo Económico · Buenos Aires Ciudad, BA in Game, Fondo Enlace, Ambassade de France, Institut Français, Fundación Williams, Fundación Medifé
 Built with: Unreal Engine, FMOD. Made using FMOD Studio by Firelight Technologies Pty Ltd.
 
 == About Contraviento ==
