@@ -6,9 +6,9 @@
 <title>Upwind · A land-sailing adventure by Contraviento</title>
 <meta name="description" content="Upwind is a land-sailing adventure across a world ruled by the wind: trim, lean into the gusts and tack your way toward The Shear. By Contraviento, an independent studio in Buenos Aires. Wishlist on Steam.">
 <link rel="canonical" href="https://contraviento.studio/">
-<link rel="icon" type="image/svg+xml" href="assets/contraviento-icon.svg">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="assets/contraviento-icon.svg?v=filo">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=filo">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=filo">
 <meta name="theme-color" content="#110e0d">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://contraviento.studio/">
@@ -132,13 +132,13 @@ p{margin:0 0 14px}
 .yt .ytout{position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;background:var(--bone);color:var(--ink);padding:14px 22px;border-radius:999px;font:700 14px/1 var(--wide);font-stretch:118%;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .ytl{margin:12px 0 0;font:500 12px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase}.ytl a{color:var(--bone-2)}
 :focus-visible{outline:2px solid var(--sand);outline-offset:3px}
-/* studio sign (Contraviento lockup from the mark studio, tools/build_logo.py): top left of the first screen, opposite the
+/* studio sign (Contraviento Filo G, tools/build_logo.py): top left of the first screen, opposite the
    language switch, scrolls away with it (fixed, it slid over the headings); again at the finish, above the copyright */
 .start{position:relative}
-.studio{position:absolute;z-index:3;top:max(8px,env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));line-height:0;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.studio{position:absolute;z-index:3;top:max(8px,env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));line-height:0;filter:drop-shadow(0 1px 2px rgba(17,14,13,.88)) drop-shadow(0 1px 7px rgba(17,14,13,.68))}
 .studio img{height:42px;width:auto;display:block}
-.sign{margin:34px 0 0;line-height:0}.sign img{height:44px;width:auto;display:inline-block}
-@media (max-width:700px){.studio img{height:32px}.sign img{height:36px}}
+.sign{margin:34px 0 0;line-height:0}.sign img{width:196px;max-width:100%;height:auto;display:inline-block}
+@media (max-width:700px){.studio img{height:32px}.sign img{width:164px}}
 /* language switch: two quiet letters top right */
 .lang{position:fixed;z-index:8;top:max(14px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:2px;font:600 12px/1 var(--wide);letter-spacing:.14em}
 .lang button{background:none;border:0;color:var(--bone-2);font:inherit;letter-spacing:inherit;padding:8px 7px;cursor:pointer;text-shadow:0 1px 8px #000}
@@ -189,7 +189,7 @@ p{margin:0 0 14px}
       <p class="lead" data-ob="text" data-t="fl">Start your journey early!</p>
       <p><a class="btn" href="https://store.steampowered.com/app/4103810/Upwind" target="_blank" rel="noopener" data-ob="pill" data-t="fb">Wishlist Upwind on Steam</a></p>
       <p class="contact" data-ob="text" data-t="fc">Press, business and events · <a href="mailto:press@contraviento.studio">press@contraviento.studio</a> · <a href="presskit/">Press kit</a> · <a href="https://www.instagram.com/upwind.game/" target="_blank" rel="noopener">Instagram</a></p>
-      <p class="sign"><img src="assets/contraviento-logo-bone.svg" width="16400" height="3320" alt="Contraviento" data-ob="alpha"></p>
+      <p class="sign"><img src="assets/contraviento-stacked-bone.svg" width="720" height="428" alt="Contraviento" data-ob="alpha"></p>
       <p class="foot" data-ob="text">© 2026 Contraviento · Buenos Aires · <span data-t="pv"><a href="privacy/">Privacy</a></span></p>
     </div>
   </section>
@@ -252,7 +252,7 @@ p{margin:0 0 14px}
     </div>
   </section>
   <section class="start" data-wp="start">
-    <div class="studio"><img src="assets/contraviento-logo-bone.svg" width="16400" height="3320" alt="Contraviento"></div>
+    <div class="studio"><img src="assets/contraviento-logo-bone.svg?v=filo" width="600" height="114" alt="Contraviento"></div>
     <div class="blk" data-lane="l">
       <h1 style="margin:0"><img class="logo" src="assets/upwind-logo-1200.webp" width="1200" height="523" alt="Upwind" data-ob="alpha"></h1>
       <p class="tag" data-ob="text" data-t="tag">A land-sailing adventure.</p>
