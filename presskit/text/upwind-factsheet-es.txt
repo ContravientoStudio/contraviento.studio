@@ -1,7 +1,7 @@
 Upwind — Press kit
 Navegación. En tierra firme.
 
-Actualizado: 31 de diciembre de 2026
+Actualizado: 1 de enero de 2027
 
 == Ficha técnica ==
 Desarrollador: Contraviento
@@ -60,7 +60,7 @@ Tráiler de gameplay (en inglés): https://www.youtube.com/watch?v=K6s8uhvA6cQ
 - Beneficiario de subsidio de desarrollo — Orillas Nuevas · Embajada de Francia, 5 de noviembre de 2025
 - Selección del MPVP — ADVA · Programa de mentorías, 30 de abril de 2025
 
-Con el apoyo de: MPVP · ADVA, IncuBAte · Ministerio de Desarrollo Económico · Buenos Aires Ciudad, BA in Game, Fondo Enlace, Ambassade de France, Institut Français, Fundación Williams, Fundación Medifé
+Con el apoyo de: ADVA, IncuBAte · Ministerio de Desarrollo Económico · Buenos Aires Ciudad, BA in Game, Fondo Enlace, Ambassade de France, Institut Français, Fundación Williams, Fundación Medifé
 Hecho con: Unreal Engine, FMOD. Hecho con FMOD Studio de Firelight Technologies Pty Ltd.
 
 == Sobre Contraviento ==
